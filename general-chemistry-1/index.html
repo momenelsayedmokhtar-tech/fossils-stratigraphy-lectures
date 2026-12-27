@@ -1,0 +1,247 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>محاضرات كيميا عامة 1</title><meta property="og:title" content="محاضرات كيميا عامة 1">
+<style>
+:root{
+  --bg:#eef2ec; --surface:#ffffff; --surface2:#f4f7f2; --ink:#16241b; --muted:#5b6d60;
+  --line:#d8e0d5; --green:#0c5a3c; --green2:#0a4a31; --green-soft:#e2eee4; --gold:#b8862b;
+  --gold-soft:#f5ecd7; --shadow:0 10px 28px rgba(18,52,35,.10); --viewer:#101712; --viewer2:#1a241c;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1510;--surface:#17211a;--surface2:#1d2a20;--ink:#e8f0e9;--muted:#a3b5a6;--line:#2b3d2f;
+  --green:#2e8a63;--green2:#123d2a;--green-soft:#1d3527;--gold:#d3a852;--gold-soft:#322a18;--shadow:0 10px 28px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,Tahoma,sans-serif;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:18px 14px 44px}
+
+/* دعاء المذاكرة — نفس كارت صفحة الأرشيجونيات: غامق بإطار دهبي */
+.dua{background:#17241a;border:1px solid #2b4631;color:#e8f0e6;
+  border-radius:20px;padding:30px 26px 28px;text-align:center;position:relative;
+  box-shadow:var(--shadow)}
+.dua::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,#e0b65e 45%,transparent);
+  border-radius:15px;pointer-events:none}
+.dua .basmala{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.25rem;color:#e0b65e;
+  line-height:1.6;margin:0}
+.dua h1{font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;font-weight:800;font-size:1.25rem;
+  color:#7fc795;margin:8px 0 2px;line-height:1.6}
+.dua-note{color:#9db09e;font-size:.94rem;margin:0}
+.dua-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 4px;
+  color:#e0b65e}
+.dua-orn::before,.dua-orn::after{content:"";width:64px;height:1px;
+  background:color-mix(in srgb,#e0b65e 55%,transparent)}
+.dua-text{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:clamp(1.28rem,4.6vw,1.5rem);
+  line-height:2.15;margin:10px auto 0;max-width:30em;text-wrap:balance}
+.dua-text .end{color:#7fc795;font-weight:700}
+@media(max-width:480px){.dua{padding:26px 20px 24px}}
+
+/* شريط المعلومات والبحث */
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 2px 12px}
+.meta h2{font-size:1.3rem;margin:0;font-weight:700}
+.chip{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);
+  padding:2px 12px;border-radius:999px;font-size:.86rem;font-weight:600}
+.chip.g{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,transparent)}
+.hint{color:var(--muted);font-size:.92rem;margin:0 2px 14px}
+.search{position:relative;margin-bottom:18px}
+.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.search input{width:100%;min-height:52px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:14px;padding:10px 46px 10px 44px;font-size:1rem;outline:none}
+.search input:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 18%,transparent)}
+.search input::-webkit-search-cancel-button{display:none}
+.search .clear{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;
+  background:transparent;color:var(--muted);font-size:1.15rem;border-radius:10px;display:none}
+.search.has .clear{display:block}
+
+/* المحاضرات */
+.lecture{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.lec-head{display:flex;gap:14px;align-items:flex-start}
+.num{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;
+  font-size:1.5rem;font-weight:700;line-height:1}
+.lec-head h3{margin:0;font-size:1.18rem;line-height:1.6;font-weight:700}
+.lec-head .sub{color:var(--muted);font-size:.88rem;margin-top:2px}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.topics span{background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-size:.82rem;
+  padding:2px 10px;border-radius:999px;line-height:1.7}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.doc{text-align:start;border:1.5px solid var(--line);background:var(--surface2);border-radius:16px;padding:10px;
+  color:var(--ink);transition:border-color .15s,transform .15s;min-height:44px}
+.doc:hover{border-color:var(--green)}
+.doc:active{transform:scale(.985)}
+.doc .thumb{display:block;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);aspect-ratio:4/3}
+.doc .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.doc .t{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:1rem}
+.doc .t svg{width:19px;height:19px;color:var(--green);flex:0 0 auto}
+.doc .d{color:var(--muted);font-size:.84rem;margin-top:1px;line-height:1.6}
+.doc .open{color:var(--green);font-weight:600;font-size:.88rem;margin-top:6px}
+@media(max-width:380px){.docs{gap:9px}.lecture{padding:16px 14px}.doc .t{font-size:.94rem}}
+.empty{display:none;text-align:center;color:var(--muted);padding:44px 16px;background:var(--surface);
+  border:1px dashed var(--line);border-radius:18px}
+.empty b{color:var(--ink);display:block;font-size:1.05rem;margin-bottom:4px}
+/* الآية الختامية المزخرفة */
+.foot{position:relative;overflow:hidden;margin:34px auto 6px;max-width:560px;text-align:center;
+  background:linear-gradient(150deg,var(--green2),#0d6444 70%,#117a52);color:#f2f7f0;
+  border-radius:20px;padding:30px 22px 26px;box-shadow:var(--shadow)}
+.foot::before,.foot::after{content:"";position:absolute;border:1.5px solid rgba(212,175,55,.5);border-radius:14px;inset:8px;pointer-events:none}
+.foot::after{inset:12px;border-color:rgba(255,255,255,.14);border-radius:11px}
+.foot .orn{color:#d4af37;font-size:1rem;letter-spacing:.7em;margin:0;text-indent:.7em}
+.foot .ayah{font-family:Amiri,"Noto Naskh Arabic",serif;font-weight:700;font-size:2.3rem;line-height:2;
+  margin:6px 0 2px;color:#e3b83c;
+  background:linear-gradient(160deg,#f6dd8f 0%,#d4af37 45%,#b8860b 75%,#e9c96a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 6px rgba(212,175,55,.45))}
+.foot .ref{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1rem;color:#cfe5d4;margin:0 0 8px}
+.salat{text-align:center;font-weight:700;font-size:1.05rem;color:var(--ink);margin:30px 0 0}
+@media(max-width:520px){.foot{padding:26px 14px 22px}.foot .ayah{font-size:1.9rem}}
+
+/* أزرار التنزيل والقسمين */
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.jump a{display:flex;flex-direction:column;gap:1px;text-decoration:none;border-radius:16px;padding:13px 16px;
+  border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:56px;justify-content:center}
+.jump a b{font-size:1.02rem;line-height:1.5}
+.jump a span{color:var(--muted);font-size:.84rem}
+.jump a.strat{border-color:color-mix(in srgb,var(--green) 45%,transparent)}
+.jump a.fossils{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.jump a.strat b{color:var(--green)} .jump a.fossils b{color:var(--gold)}
+.part{scroll-margin-top:14px;margin-top:30px}
+.part:first-of-type{margin-top:4px}
+.part-head{display:flex;align-items:center;gap:14px;border-radius:20px;padding:18px 20px;margin-bottom:16px;color:#f2f7f0;
+  background:linear-gradient(140deg,var(--green2),#0d6444 75%,#117a52);box-shadow:var(--shadow)}
+.part.fossils .part-head{background:linear-gradient(140deg,#5a420c,#8a6414 72%,#a87c1e)}
+.part-head .pn{flex:0 0 auto;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.05rem;font-weight:700;
+  background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);line-height:1.2;text-align:center}
+.part-head h2{margin:0;font-size:1.32rem;line-height:1.5}
+.part-head p{margin:2px 0 0;font-size:.9rem;color:rgba(255,255,255,.85);line-height:1.6}
+.part.fossils .num{background:#8a6414}
+.part.fossils .doc .t svg,.part.fossils .doc .open{color:var(--gold)}
+.part.fossils .doc:hover{border-color:var(--gold)}
+.pdf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pdf-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:9px 10px;
+  border:1.5px dashed color-mix(in srgb,var(--green) 50%,transparent);border-radius:14px;background:var(--green-soft);
+  color:var(--green);text-decoration:none;font-weight:700;font-size:.92rem;text-align:center;line-height:1.5}
+.pdf-btn:active{filter:brightness(.96)}
+[data-busy="1"]{opacity:.62;pointer-events:none}
+.pdf-btn svg{flex:none;width:18px;height:18px}
+.part.fossils .pdf-btn{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:var(--gold-soft);color:var(--gold)}
+[hidden]{display:none!important}
+
+/* القارئ: الصفحات صور ورا بعض جوه الصفحة */
+.reader{position:fixed;inset:0;z-index:50;background:var(--viewer);color:#eef3ee;display:flex;flex-direction:column}
+.reader-bar{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;
+  padding-top:max(10px,env(safe-area-inset-top,0px));background:var(--viewer2);border-bottom:1px solid rgba(255,255,255,.08)}
+.reader-title{flex:1;min-width:0;line-height:1.4}
+.reader-title b{display:block;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader-title span{font-size:.79rem;color:#a9bbae}
+.rbtn{flex:none;min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.07);color:#eef3ee;cursor:pointer;display:inline-flex;align-items:center;
+  justify-content:center;gap:6px;padding:0 12px;font-weight:700;font-size:.88rem;text-decoration:none}
+.rbtn.pdf{background:var(--green);border-color:var(--green);color:#fff}
+.rbtn:active{filter:brightness(1.15)}
+.rbtn svg{width:18px;height:18px}
+.reader-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  touch-action:pan-x pan-y;padding:14px 10px calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.reader-pages{margin:0 auto;display:flex;flex-direction:column;gap:16px;max-width:760px}
+.reader-pages.zoomed{max-width:none;margin:0}
+.page-fig{margin:0}
+.page-fig img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.45);
+  -webkit-touch-callout:default}
+.page-fig figcaption{text-align:center;color:#a9bbae;font-size:.84rem;padding-top:8px}
+.page-save{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:8px;
+  padding:10px 22px;border-radius:999px;cursor:pointer;background:#f4c542;color:#2a2003;border:0;
+  font-weight:800;font-size:.98rem;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 16px rgba(244,197,66,.3)}
+.page-save svg{width:19px;height:19px;flex:none}
+.page-save:active{filter:brightness(.94)}
+.save-hint{max-width:760px;margin:0 auto 14px;background:#f4c542;color:#2a2003;border-radius:14px;
+  padding:12px 16px;font-weight:700;font-size:.95rem;line-height:1.7;text-align:center}
+.reader-end{max-width:760px;margin:24px auto 6px;display:grid;gap:10px}
+.reader-end p{text-align:center;color:#c6d4c8;margin:0 0 2px;font-weight:600}
+.end-btn{min-height:52px;border-radius:14px;border:0;cursor:pointer;font-weight:700;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 16px;text-decoration:none;text-align:center}
+.end-btn svg{width:19px;height:19px;flex:none}
+.end-main{background:var(--green);color:#fff}
+.end-ghost{background:rgba(255,255,255,.09);color:#eef3ee;border:1px solid rgba(255,255,255,.2)}
+body.reading{overflow:hidden}
+.zoom-bar{position:absolute;left:50%;transform:translateX(-50%);direction:ltr;z-index:5;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:stretch;gap:2px;padding:4px;border-radius:999px;
+  background:rgba(18,40,28,.95);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.zbtn{min-width:52px;min-height:50px;border:0;border-radius:999px;background:transparent;color:#eef3ee;cursor:pointer;
+  font-size:1.35rem;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 12px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.zbtn:active{background:rgba(255,255,255,.16)}
+.zbtn:disabled{opacity:.32}
+.zbtn-reset{min-width:92px;font-size:.95rem;font-weight:800;border-inline:1px solid rgba(255,255,255,.16);border-radius:0}
+.zbtn-reset svg{color:#f4c542;flex:none}
+
+
+.credit{text-align:center;margin:2px 0 16px}
+.credit .credit-name{margin:0;font-size:1.12rem;font-weight:800;color:var(--green);line-height:1.6}
+.credit .credit-dua{margin:0;font-size:.98rem;color:var(--muted);line-height:1.7}
+.dhikr{text-align:center;color:var(--green);font-weight:700;font-size:1rem;line-height:1.8;margin:-4px 0 14px}
+
+.credit{text-align:center;margin:6px 0 14px}.credit-name{font-weight:800;font-size:1.15rem;color:var(--green);margin:0}
+.credit-dua{color:var(--muted);margin:0}
+.lec{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.lec h3{margin:0 0 10px;font-size:1.1rem}
+.pdf-row{display:flex;gap:10px;flex-wrap:wrap}
+.pdf-btn{display:inline-block;padding:9px 16px;border-radius:10px;border:1.5px solid var(--green);color:var(--green);text-decoration:none;font-weight:700;background:var(--green-soft)}
+.salat{text-align:center;font-weight:700;color:var(--green);margin:26px 0 6px}
+.foot{text-align:center}.foot .ayah{color:var(--gold);font-size:1.7rem;font-weight:800;font-family:"Amiri","Noto Naskh Arabic",serif;margin:4px 0}
+.foot .ref{color:var(--muted);margin:0}.foot .orn{color:var(--gold);margin:2px 0}
+.part-head{margin:26px 0 12px;font-size:1.3rem;color:var(--green)}
+.exam-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow);width:100%;text-align:right;color:var(--ink)}
+.exam-card h3{margin:0 0 4px}.exam-card p{color:var(--muted);margin:0}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.q h4{margin:0 0 8px;line-height:1.8}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--surface2);color:var(--ink)}
+.ans{background:var(--green-soft);border-radius:10px;padding:12px;margin-top:10px;line-height:1.9;white-space:pre-wrap}
+.grade{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.grade button,.main-btn{padding:9px 18px;border-radius:10px;border:1.5px solid var(--green);background:var(--surface);color:var(--green);font-weight:700;cursor:pointer}
+.grade button.sel{background:var(--green);color:#fff}
+.main-btn{background:var(--green);color:#fff;font-size:1.05rem}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--surface);color:var(--ink)}
+.score{text-align:center;font-size:1.4rem;font-weight:800;color:var(--green);margin:18px 0}
+</style></head><body><main class="wrap">
+<div class="credit"><p class="credit-name">إعداد مؤمن السيد</p><p class="credit-dua">متنسونيش من صالح دعواتكم🤍</p></div>
+<section class="dua"><p class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p><h1>دعاء المذاكرة</h1>
+<p class="dua-note">قبل ما تفتح أي محاضرة، قوله وابدأ على بركة الله</p>
+<div class="dua-orn"><svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><rect x="3.2" y="3.2" width="7.6" height="7.6" rx="1.2" transform="rotate(45 7 7)"/></svg></div>
+<p class="dua-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ فَهْمَ النَّبِيِّينَ، وَحِفْظَ الْمُرْسَلِينَ وَالْمَلَائِكَةِ الْمُقَرَّبِينَ، اللَّهُمَّ اجْعَلْ أَلْسِنَتَنَا عَامِرَةً بِذِكْرِكَ، وَقُلُوبَنَا بِخَشْيَتِكَ، وَأَسْرَارَنَا بِطَاعَتِكَ، إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، <span class="end">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</span></p></section>
+<div class="meta"><h2>محاضرات كيميا عامة 1</h2><span class="chip g">7 محاضرات</span><span class="chip g">تحميل مباشر PDF</span><span class="chip">المادة كلها — الملغي غير مؤكد</span></div>
+<p class="hint">المراجعة دي على المادة كلها لأن الملغي لسه مش مؤكد. كل محاضرة تحتها ملخصها وخارطتها الذهنية PDF، دوس وهيتفتح أو يتنزّل على طول.</p>
+<h2 class="part-head">الذرة والخواص والروابط (المحاضرات 1 – 4)</h2>
+<div class="lec"><h3>محاضرة 1 — المحاضرة 1: الذرة والجدول الدوري</h3>
+<div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1CjgQCxwf5sSVCgoE0f1JYhoojkJEDSOz" target="_blank" rel="noopener">الملخص PDF</a>
+<a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=106YldI6h2Cjd6EfQKDwVzYTzwFIonxQF" target="_blank" rel="noopener">الخارطة الذهنية PDF</a></div></div>
+<p class="dhikr">سبحان الله وبحمده 🤍</p>
+<div class="lec"><h3>محاضرة 2 — المحاضرة 2: أعداد الكم والتوزيع الإلكتروني</h3>
+<div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1fRv5BVZ3vBVqCwv-kuNXI13eihKoEawz" target="_blank" rel="noopener">الملخص PDF</a>
+<a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1xEK4YhwfXDBl2LD0ugPZzRgvBdH1R9Br" target="_blank" rel="noopener">الخارطة الذهنية PDF</a></div></div>
+<p class="dhikr">الحمد لله 🤍</p>
+<div class="lec"><h3>محاضرة 3 — المحاضرة 3: تدرج الخواص وأعداد التأكسد</h3>
+<div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1SphkhTgpxefrOU28D5Hk-hEITe2rhgrc" target="_blank" rel="noopener">الملخص PDF</a>
+<a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1UGO03tMVYaOx5Kwwu7d2hSArrTE8v_T8" target="_blank" rel="noopener">الخارطة الذهنية PDF</a></div></div>
+<p class="dhikr">الله أكبر 🤍</p>
+<div class="lec"><h3>محاضرة 4 — المحاضرة 4: الروابط الكيميائية</h3>
+<div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1ol4CG1Coc_UYozr4rPuee9eeF7cG50N5" target="_blank" rel="noopener">الملخص PDF</a>
+<a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1DVqcxUlnM645XBSJ9uoQ1GBMj1XAuoGj" target="_blank" rel="noopener">الخارطة الذهنية PDF</a></div></div>
+<p class="dhikr">أستغفر الله 🤍</p>
+<h2 class="part-head">لويس والتهجين (المحاضرات 5 – 7)</h2>
+<div class="lec"><h3>محاضرة 5 — المحاضرة 5: أشكال لويس والرنين والشحنة الرسمية</h3>
+<div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1L0h9wnYBrhdWhUwgFvXZZx2lg3ZZ3nlr" target="_blank" rel="noopener">الملخص PDF</a>
+<a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1ecn2-3Lf9Wj4XhFPe5oeTq-cYoBl0YMG" target="_blank" rel="noopener">الخارطة الذهنية PDF</a></div></div>
+<p class="dhikr">لا إله إلا الله 🤍</p>
+<div class="lec"><h3>محاضرة 6 — المحاضرة 6: التهجين والأشكال الهندسية</h3>
+<div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1aLLbG_pkOnSNxBJW5E3_ZHoQ5HHBXVLv" target="_blank" rel="noopener">الملخص PDF</a>
+<a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1-SKFlNTQW5iNFk3JxX2OtU5awjinsygZ" target="_blank" rel="noopener">الخارطة الذهنية PDF</a></div></div>
+<p class="dhikr">سبحان الله العظيم 🤍</p>
+<div class="lec"><h3>محاضرة 7 — المحاضرة 7: التهجين في الروابط المضاعفة (الإيثيلين والأسيتيلين)</h3>
+<div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1hMtPNfXlkJ1OZXffvn4pvaNUXz-OOw-X" target="_blank" rel="noopener">الملخص PDF</a>
+<a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1PaBb5PkMDBz1uf73hNdTE7mJ6K-KgPZf" target="_blank" rel="noopener">الخارطة الذهنية PDF</a></div></div>
+<p class="salat">ما تنساش تصلي على النبي 🤍</p>
+<footer class="foot"><p class="orn">۞ ❁ ۞</p><p class="ayah">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</p><p class="ref">[طه: ١١٤]</p><p class="orn">۞ ❁ ۞</p></footer>
+</main></body></html>
