@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محاضرات الجيولوجيا البيئية</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #EEF4EE;
+    color: #1c2b21;
+    line-height: 1.7;
+    padding: 28px 16px 40px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+
+  .prepared {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #14532D;
+  }
+  .dua-please {
+    text-align: center;
+    font-size: .95rem;
+    color: #5c7263;
+    margin-top: 2px;
+  }
+
+  .dua-panel {
+    position: relative;
+    margin-top: 22px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #0B2417 0%, #123524 100%);
+    padding: 34px 30px 38px;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(11, 36, 23, .25);
+  }
+  .dua-panel::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(212, 175, 55, .65);
+    border-radius: 13px;
+    pointer-events: none;
+  }
+  .bismillah {
+    color: #d4af37;
+    font-size: 1rem;
+    letter-spacing: .5px;
+  }
+  .dua-title {
+    color: #a7e8bd;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-top: 6px;
+  }
+  .dua-sub {
+    color: #cfe6d4;
+    font-size: 1rem;
+    margin-top: 2px;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px auto 16px;
+    color: #d4af37;
+    font-size: .8rem;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    height: 1px;
+    width: 90px;
+    background: linear-gradient(to left, transparent, #d4af37, transparent);
+  }
+  .dua-text {
+    font-family: "Amiri", "Traditional Arabic", Georgia, serif;
+    color: #ffffff;
+    font-size: 1.55rem;
+    line-height: 2.15;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .dua-text .highlight { color: #a7e8bd; }
+
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 34px;
+  }
+  .title-row h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #12291a;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 999px;
+    font-size: .88rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-mint {
+    background: #E3F2E6;
+    border: 1px solid #2e7d4f;
+    color: #14532D;
+  }
+  .badge-cream {
+    background: #FBF3DC;
+    border: 1px solid #d4af37;
+    color: #8a6d1f;
+  }
+  .intro {
+    margin-top: 12px;
+    color: #4d6355;
+    font-size: 1.02rem;
+  }
+
+  .section-banner {
+    margin-top: 30px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #14532D 0%, #1B6B45 100%);
+    color: #ffffff;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 16px 18px;
+    box-shadow: 0 6px 18px rgba(20, 83, 45, .22);
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 3px 14px rgba(20, 60, 35, .09);
+    padding: 20px 22px;
+    margin-top: 18px;
+  }
+  .card h2 {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: #12291a;
+    text-align: right;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .btn {
+    display: inline-block;
+    background: #EAF6EF;
+    border: 1px solid #2e7d4f;
+    color: #14532D;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 9px 22px;
+    border-radius: 9px;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .btn:hover, .btn:active { background: #d7efdf; }
+  .btn:active { transform: scale(.98); }
+
+  .dhikr {
+    text-align: center;
+    color: #6b8272;
+    font-size: .95rem;
+    margin-top: 14px;
+  }
+
+  .closing { text-align: center; margin-top: 44px; }
+  .ornament { color: #c9a227; font-size: 1.15rem; letter-spacing: 4px; }
+  .ayah {
+    font-family: "Amiri", "Traditional Arabic", Georgia, serif;
+    color: #14532D;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 10px 0 2px;
+  }
+  .ayah-ref { color: #8aa391; font-size: .9rem; margin-bottom: 10px; }
+
+  @media (max-width: 560px) {
+    body { padding: 20px 12px 32px; }
+    .dua-panel { padding: 28px 20px 32px; }
+    .dua-title { font-size: 1.7rem; }
+    .dua-text { font-size: 1.32rem; line-height: 2.05; }
+    .title-row h1 { font-size: 1.55rem; width: 100%; }
+    .section-banner { font-size: 1.08rem; padding: 14px 12px; }
+    .card { padding: 17px 16px; }
+    .card h2 { font-size: 1.1rem; }
+    .btn { flex: 1 1 auto; text-align: center; padding: 10px 12px; }
+    .ayah { font-size: 1.65rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="prepared">إعداد مؤمن السيد</div>
+  <div class="dua-please">متنسونيش من صالح دعواتكم🤍</div>
+
+  <section class="dua-panel">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div class="dua-title">دعاء المذاكرة</div>
+    <div class="dua-sub">قبل ما تفتح أي محاضرة، قوله وابدأ على بركة الله</div>
+    <div class="divider">◆</div>
+    <p class="dua-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ فَهْمَ النَّبِيِّينَ، وَحِفْظَ الْمُرْسَلِينَ وَالْمَلَائِكَةِ الْمُقَرَّبِينَ، اللَّهُمَّ اجْعَلْ أَلْسِنَتَنَا عَامِرَةً بِذِكْرِكَ، وَقُلُوبَنَا بِخَشْيَتِكَ، وَأَسْرَارَنَا بِطَاعَتِكَ، إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، <span class="highlight">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</span></p>
+  </section>
+
+  <div class="title-row">
+    <h1>محاضرات الجيولوجيا البيئية</h1>
+    <span class="badge badge-mint">12 محاضرة</span>
+    <span class="badge badge-mint">فتح أو تحميل PDF</span>
+    <span class="badge badge-cream">الملغي مستبعد</span>
+  </div>
+  <p class="intro">المراجعة دي على المادة كلها بأجزائها التلاتة (دكتور إيمان ودكتور أسماء ودكتور ولاء)، والملغي (أنواع الكثبان الرملية وحساب مركز الزلازل ومسافة البعد) مستبعد منها، ومركزة على الحاجات اللي الدكاترة نبهوا عليها في الامتحان. كل محاضرة تحتها ملخصها وخارطتها الذهنية PDF، دوس وهيتفتح أو يتنزّل على طول.</p>
+
+    <div class="section-banner">جزء دكتور ولاء — المدخل والمعادن والصخور (المحاضرات 1 – 2)</div>
+
+  <article class="card">
+    <h2>محاضرة 1 — مدخل في الجيولوجيا البيئية وبنية الأرض</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/18yp--iiZfC1ZehOKdPwKpjkpwyrXj3fo/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1DcGWVwlO7swnvLqCeNLDFvskzlxSiEEA/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">سبحان الله وبحمده 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 2 — المعادن والصخور ودورة الصخور وعلاقتها بالبيئة</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1eNKFUW_5bQt_snStp5-JnecnfASZDhrr/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1ZaFCNeks-Fp9K8xXZvLOSPJAqEBk_PYp/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">الحمد لله 🤍</div>
+
+  <div class="section-banner">جزء دكتور أسماء — الصفائح التكتونية (المحاضرات 3 – 4)</div>
+
+  <article class="card">
+    <h2>محاضرة 3 — نظرية الصفائح التكتونية: النشأة والأدلة وانتشار قاع المحيط</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1LuaovAaPXbD3wbwcfBkuj0-gJ-sCvXLv/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/14oHx2H_KEUNJEfX1YjEtHZYrHgV8VsX3/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">الله أكبر 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 4 — حدود الألواح والتراكيب المتكونة عندها</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1iPUlBHBnhW01BOo2PgvYICmMFAL-ym4s/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1Uq-_v2QCcRuZrKSPW8f5O3Hm5XweJEvr/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">أستغفر الله 🤍</div>
+
+  <div class="section-banner">جزء دكتور إيمان — الزلازل (المحاضرات 5 – 6)</div>
+
+  <article class="card">
+    <h2>محاضرة 5 — الزلازل: أسبابها وأنواعها ونظرية الارتداد المرن</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1W4by0677Fxxqk07vhb0ycZ1h_E1EmnSU/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1WZ1geiEeWgwiC12LOIKVW6ubxjGPsXwg/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">لا إله إلا الله 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 6 — الموجات الزلزالية والرصد والمقاييس وأخطار الزلازل</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1CgLEm3X7SSPfsTrTgjfmXqX4nZNt48XE/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/13KWEOfjAV9w1wjf0yRgpfzirD0TrAjKO/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">سبحان الله العظيم 🤍</div>
+
+  <div class="section-banner">جزء دكتور ولاء — البراكين والتصحر وفعل الرياح (المحاضرات 7 – 10)</div>
+
+  <article class="card">
+    <h2>محاضرة 7 — البراكين: أجزاؤها ونواتجها وأشكالها</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1dnXeuLWULSp6pwVO6T9Axn6VpDZ9FBZ4/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/12FyRrchzWS_k5Q3_ULFR0-ODF8qVU-U_/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">حسبنا الله ونعم الوكيل 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 8 — النشاط البركاني والصفائح ومخاطر البراكين وفوائدها والتنبؤ بها</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/15IlmNuz5mCKd2HQwRaswwtYabgg_05ag/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/104CJRRr-kYQd8xoFUkaWETS5xgVcF9Ha/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">لا حول ولا قوة إلا بالله 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 9 — التصحر والجفاف: أسبابه وتوزيع الصحاري</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1OAKuTNkZmR8HDk5JsvpSRxa307Q8da1J/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1wby7X1uN-MiJokHbUwp4xwiWZnvkNE1t/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">اللهم صلِّ وسلِّم على نبينا محمد 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 10 — فعل الرياح وترسيبها ومكافحة التصحر</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1AKk80C779oeLWBJabVgFC7ySY1P5vhzU/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1Vz1dAQT0KXcnVYt7JuxfHX6E117a9xVs/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">لا إله إلا أنت سبحانك إني كنت من الظالمين 🤍</div>
+
+  <div class="section-banner">جزء دكتور أسماء — الانزلاقات الأرضية (المحاضرات 11 – 12)</div>
+
+  <article class="card">
+    <h2>محاضرة 11 — الانزلاقات الأرضية: أسبابها واستقرارية المنحدرات ومعامل الأمان</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1UoSWZQnFX7VgFxjjNE3_-w0sC0wbdZFS/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1RBRq7W_-ZmX1y_dx4v1Pr35IxlkhLNTb/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">سبحان الله 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 12 — أنواع الانزلاقات الأرضية وتعريفاتها</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1PG4b-aBsGEO5iqBX7Mu1h3la5Bj0q1Gf/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1bpOFbfK6jOtRkfSWsB2qTZ58oGC7501J/view?usp=drivesdk">الخارطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">ما تنساش تصلي على النبي 🤍</div>
+
+
+  <div class="closing">
+    <div class="ornament">۞ ❁ ۞</div>
+    <div class="ayah">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div>
+    <div class="ayah-ref">[طه: ١١٤]</div>
+    <div class="ornament">۞ ❁ ۞</div>
+  </div>
+
+</div>
+</body>
+</html>
