@@ -1,311 +1,749 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>محاضرات الجيولوجيا العامة</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef2ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1510">
+<link rel="icon" href="data:,">
+<title>محاضرات الحفريات والطبقات</title>
+<meta property="og:title" content="محاضرات الحفريات والطبقات">
+<meta name="apple-mobile-web-app-title" content="محاضرات الحفريات والطبقات">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    background: #EEF4EE;
-    color: #1c2b21;
-    line-height: 1.7;
-    padding: 28px 16px 40px;
-  }
-  .wrap { max-width: 900px; margin: 0 auto; }
+:root{
+  --bg:#eef2ec; --surface:#ffffff; --surface2:#f4f7f2; --ink:#16241b; --muted:#5b6d60;
+  --line:#d8e0d5; --green:#0c5a3c; --green2:#0a4a31; --green-soft:#e2eee4; --gold:#b8862b;
+  --gold-soft:#f5ecd7; --shadow:0 10px 28px rgba(18,52,35,.10); --viewer:#101712; --viewer2:#1a241c;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1510;--surface:#17211a;--surface2:#1d2a20;--ink:#e8f0e9;--muted:#a3b5a6;--line:#2b3d2f;
+  --green:#2e8a63;--green2:#123d2a;--green-soft:#1d3527;--gold:#d3a852;--gold-soft:#322a18;--shadow:0 10px 28px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,Tahoma,sans-serif;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:18px 14px 44px}
 
-  .prepared {
-    text-align: center;
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: #14532D;
-  }
-  .dua-please {
-    text-align: center;
-    font-size: .95rem;
-    color: #5c7263;
-    margin-top: 2px;
-  }
+.credit{text-align:center;margin:2px 0 14px}
+.credit-name{font-weight:800;font-size:1.15rem;margin:0;color:var(--green)}
+.credit-dua{margin:0;color:var(--muted);font-size:.98rem}
+.dhikr{text-align:center;color:var(--green);font-weight:700;font-size:1rem;line-height:1.8;margin:14px 0}
+/* دعاء المذاكرة — نفس كارت صفحة الأرشيجونيات: غامق بإطار دهبي */
+.dua{background:#17241a;border:1px solid #2b4631;color:#e8f0e6;
+  border-radius:20px;padding:30px 26px 28px;text-align:center;position:relative;
+  box-shadow:var(--shadow)}
+.dua::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,#e0b65e 45%,transparent);
+  border-radius:15px;pointer-events:none}
+.dua .basmala{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.25rem;color:#e0b65e;
+  line-height:1.6;margin:0}
+.dua h1{font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;font-weight:800;font-size:1.25rem;
+  color:#7fc795;margin:8px 0 2px;line-height:1.6}
+.dua-note{color:#9db09e;font-size:.94rem;margin:0}
+.dua-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 4px;
+  color:#e0b65e}
+.dua-orn::before,.dua-orn::after{content:"";width:64px;height:1px;
+  background:color-mix(in srgb,#e0b65e 55%,transparent)}
+.dua-text{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:clamp(1.28rem,4.6vw,1.5rem);
+  line-height:2.15;margin:10px auto 0;max-width:30em;text-wrap:balance}
+.dua-text .end{color:#7fc795;font-weight:700}
+@media(max-width:480px){.dua{padding:26px 20px 24px}}
 
-  .dua-panel {
-    position: relative;
-    margin-top: 22px;
-    border-radius: 18px;
-    background: linear-gradient(160deg, #0B2417 0%, #123524 100%);
-    padding: 34px 30px 38px;
-    text-align: center;
-    box-shadow: 0 10px 28px rgba(11, 36, 23, .25);
-  }
-  .dua-panel::after {
-    content: "";
-    position: absolute;
-    inset: 9px;
-    border: 1px solid rgba(212, 175, 55, .65);
-    border-radius: 13px;
-    pointer-events: none;
-  }
-  .bismillah {
-    color: #d4af37;
-    font-size: 1rem;
-    letter-spacing: .5px;
-  }
-  .dua-title {
-    color: #a7e8bd;
-    font-size: 2rem;
-    font-weight: 800;
-    margin-top: 6px;
-  }
-  .dua-sub {
-    color: #cfe6d4;
-    font-size: 1rem;
-    margin-top: 2px;
-  }
-  .divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin: 18px auto 16px;
-    color: #d4af37;
-    font-size: .8rem;
-  }
-  .divider::before, .divider::after {
-    content: "";
-    height: 1px;
-    width: 90px;
-    background: linear-gradient(to left, transparent, #d4af37, transparent);
-  }
-  .dua-text {
-    font-family: "Amiri", "Traditional Arabic", Georgia, serif;
-    color: #ffffff;
-    font-size: 1.55rem;
-    line-height: 2.15;
-    max-width: 760px;
-    margin: 0 auto;
-  }
-  .dua-text .highlight { color: #a7e8bd; }
+/* شريط المعلومات والبحث */
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 2px 12px}
+.meta h2{font-size:1.3rem;margin:0;font-weight:700}
+.chip{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);
+  padding:2px 12px;border-radius:999px;font-size:.86rem;font-weight:600}
+.chip.g{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,transparent)}
+.hint{color:var(--muted);font-size:.92rem;margin:0 2px 14px}
+.search{position:relative;margin-bottom:18px}
+.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.search input{width:100%;min-height:52px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:14px;padding:10px 46px 10px 44px;font-size:1rem;outline:none}
+.search input:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 18%,transparent)}
+.search input::-webkit-search-cancel-button{display:none}
+.search .clear{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;
+  background:transparent;color:var(--muted);font-size:1.15rem;border-radius:10px;display:none}
+.search.has .clear{display:block}
 
-  .title-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 14px;
-    margin-top: 34px;
-  }
-  .title-row h1 {
-    font-size: 1.9rem;
-    font-weight: 800;
-    color: #12291a;
-  }
-  .badge {
-    display: inline-block;
-    padding: 3px 14px;
-    border-radius: 999px;
-    font-size: .88rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .badge-mint {
-    background: #E3F2E6;
-    border: 1px solid #2e7d4f;
-    color: #14532D;
-  }
-  .badge-cream {
-    background: #FBF3DC;
-    border: 1px solid #d4af37;
-    color: #8a6d1f;
-  }
-  .intro {
-    margin-top: 12px;
-    color: #4d6355;
-    font-size: 1.02rem;
-  }
+/* المحاضرات */
+.lecture{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.lec-head{display:flex;gap:14px;align-items:flex-start}
+.num{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;
+  font-size:1.5rem;font-weight:700;line-height:1}
+.lec-head h3{margin:0;font-size:1.18rem;line-height:1.6;font-weight:700}
+.lec-head .sub{color:var(--muted);font-size:.88rem;margin-top:2px}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.topics span{background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-size:.82rem;
+  padding:2px 10px;border-radius:999px;line-height:1.7}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.doc{text-align:start;border:1.5px solid var(--line);background:var(--surface2);border-radius:16px;padding:10px;
+  color:var(--ink);transition:border-color .15s,transform .15s;min-height:44px}
+.doc:hover{border-color:var(--green)}
+.doc:active{transform:scale(.985)}
+.doc .thumb{display:block;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);aspect-ratio:4/3}
+.doc .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.doc .t{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:1rem}
+.doc .t svg{width:19px;height:19px;color:var(--green);flex:0 0 auto}
+.doc .d{color:var(--muted);font-size:.84rem;margin-top:1px;line-height:1.6}
+.doc .open{color:var(--green);font-weight:600;font-size:.88rem;margin-top:6px}
+@media(max-width:380px){.docs{gap:9px}.lecture{padding:16px 14px}.doc .t{font-size:.94rem}}
+.empty{display:none;text-align:center;color:var(--muted);padding:44px 16px;background:var(--surface);
+  border:1px dashed var(--line);border-radius:18px}
+.empty b{color:var(--ink);display:block;font-size:1.05rem;margin-bottom:4px}
+/* الآية الختامية المزخرفة */
+.foot{position:relative;overflow:hidden;margin:34px auto 6px;max-width:560px;text-align:center;
+  background:linear-gradient(150deg,var(--green2),#0d6444 70%,#117a52);color:#f2f7f0;
+  border-radius:20px;padding:30px 22px 26px;box-shadow:var(--shadow)}
+.foot::before,.foot::after{content:"";position:absolute;border:1.5px solid rgba(212,175,55,.5);border-radius:14px;inset:8px;pointer-events:none}
+.foot::after{inset:12px;border-color:rgba(255,255,255,.14);border-radius:11px}
+.foot .orn{color:#d4af37;font-size:1rem;letter-spacing:.7em;margin:0;text-indent:.7em}
+.foot .ayah{font-family:Amiri,"Noto Naskh Arabic",serif;font-weight:700;font-size:2.3rem;line-height:2;
+  margin:6px 0 2px;color:#e3b83c;
+  background:linear-gradient(160deg,#f6dd8f 0%,#d4af37 45%,#b8860b 75%,#e9c96a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 6px rgba(212,175,55,.45))}
+.foot .ref{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1rem;color:#cfe5d4;margin:0 0 8px}
+.salat{text-align:center;font-weight:700;font-size:1.05rem;color:var(--ink);margin:30px 0 0}
+@media(max-width:520px){.foot{padding:26px 14px 22px}.foot .ayah{font-size:1.9rem}}
 
-  .section-banner {
-    margin-top: 30px;
-    border-radius: 16px;
-    background: linear-gradient(120deg, #14532D 0%, #1B6B45 100%);
-    color: #ffffff;
-    text-align: center;
-    font-size: 1.25rem;
-    font-weight: 800;
-    padding: 16px 18px;
-    box-shadow: 0 6px 18px rgba(20, 83, 45, .22);
-  }
+/* أزرار التنزيل والقسمين */
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.jump a{display:flex;flex-direction:column;gap:1px;text-decoration:none;border-radius:16px;padding:13px 16px;
+  border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:56px;justify-content:center}
+.jump a b{font-size:1.02rem;line-height:1.5}
+.jump a span{color:var(--muted);font-size:.84rem}
+.jump a.strat{border-color:color-mix(in srgb,var(--green) 45%,transparent)}
+.jump a.fossils{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.jump a.strat b{color:var(--green)} .jump a.fossils b{color:var(--gold)}
+.part{scroll-margin-top:14px;margin-top:30px}
+.part:first-of-type{margin-top:4px}
+.part-head{display:flex;align-items:center;gap:14px;border-radius:20px;padding:18px 20px;margin-bottom:16px;color:#f2f7f0;
+  background:linear-gradient(140deg,var(--green2),#0d6444 75%,#117a52);box-shadow:var(--shadow)}
+.part.fossils .part-head{background:linear-gradient(140deg,#5a420c,#8a6414 72%,#a87c1e)}
+.part-head .pn{flex:0 0 auto;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.05rem;font-weight:700;
+  background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);line-height:1.2;text-align:center}
+.part-head h2{margin:0;font-size:1.32rem;line-height:1.5}
+.part-head p{margin:2px 0 0;font-size:.9rem;color:rgba(255,255,255,.85);line-height:1.6}
+.part.fossils .num{background:#8a6414}
+.part.fossils .doc .t svg,.part.fossils .doc .open{color:var(--gold)}
+.part.fossils .doc:hover{border-color:var(--gold)}
+.pdf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pdf-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:9px 10px;
+  border:1.5px dashed color-mix(in srgb,var(--green) 50%,transparent);border-radius:14px;background:var(--green-soft);
+  color:var(--green);text-decoration:none;font-weight:700;font-size:.92rem;text-align:center;line-height:1.5}
+.pdf-btn:active{filter:brightness(.96)}
+[data-busy="1"]{opacity:.62;pointer-events:none}
+.pdf-btn svg{flex:none;width:18px;height:18px}
+.part.fossils .pdf-btn{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:var(--gold-soft);color:var(--gold)}
+[hidden]{display:none!important}
 
-  .card {
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 3px 14px rgba(20, 60, 35, .09);
-    padding: 20px 22px;
-    margin-top: 18px;
-  }
-  .card h2 {
-    font-size: 1.22rem;
-    font-weight: 800;
-    color: #12291a;
-    text-align: right;
-  }
-  .btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
-  }
-  .btn {
-    display: inline-block;
-    background: #EAF6EF;
-    border: 1px solid #2e7d4f;
-    color: #14532D;
-    font-weight: 800;
-    font-size: 1rem;
-    text-decoration: none;
-    padding: 9px 22px;
-    border-radius: 9px;
-    transition: background .15s ease, transform .15s ease;
-  }
-  .btn:hover, .btn:active { background: #d7efdf; }
-  .btn:active { transform: scale(.98); }
+/* القارئ: الصفحات صور ورا بعض جوه الصفحة */
+.reader{position:fixed;inset:0;z-index:50;background:var(--viewer);color:#eef3ee;display:flex;flex-direction:column}
+.reader-bar{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;
+  padding-top:max(10px,env(safe-area-inset-top,0px));background:var(--viewer2);border-bottom:1px solid rgba(255,255,255,.08)}
+.reader-title{flex:1;min-width:0;line-height:1.4}
+.reader-title b{display:block;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader-title span{font-size:.79rem;color:#a9bbae}
+.rbtn{flex:none;min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.07);color:#eef3ee;cursor:pointer;display:inline-flex;align-items:center;
+  justify-content:center;gap:6px;padding:0 12px;font-weight:700;font-size:.88rem;text-decoration:none}
+.rbtn.pdf{background:var(--green);border-color:var(--green);color:#fff}
+.rbtn:active{filter:brightness(1.15)}
+.rbtn svg{width:18px;height:18px}
+.reader-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  touch-action:pan-x pan-y;padding:14px 10px calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.reader-pages{margin:0 auto;display:flex;flex-direction:column;gap:16px;max-width:760px}
+.reader-pages.zoomed{max-width:none;margin:0}
+.page-fig{margin:0}
+.page-fig img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.45);
+  -webkit-touch-callout:default}
+.page-fig figcaption{text-align:center;color:#a9bbae;font-size:.84rem;padding-top:8px}
+.page-save{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:8px;
+  padding:10px 22px;border-radius:999px;cursor:pointer;background:#f4c542;color:#2a2003;border:0;
+  font-weight:800;font-size:.98rem;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 16px rgba(244,197,66,.3)}
+.page-save svg{width:19px;height:19px;flex:none}
+.page-save:active{filter:brightness(.94)}
+.save-hint{max-width:760px;margin:0 auto 14px;background:#f4c542;color:#2a2003;border-radius:14px;
+  padding:12px 16px;font-weight:700;font-size:.95rem;line-height:1.7;text-align:center}
+.reader-end{max-width:760px;margin:24px auto 6px;display:grid;gap:10px}
+.reader-end p{text-align:center;color:#c6d4c8;margin:0 0 2px;font-weight:600}
+.end-btn{min-height:52px;border-radius:14px;border:0;cursor:pointer;font-weight:700;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 16px;text-decoration:none;text-align:center}
+.end-btn svg{width:19px;height:19px;flex:none}
+.end-main{background:var(--green);color:#fff}
+.end-ghost{background:rgba(255,255,255,.09);color:#eef3ee;border:1px solid rgba(255,255,255,.2)}
+body.reading{overflow:hidden}
+.zoom-bar{position:absolute;left:50%;transform:translateX(-50%);direction:ltr;z-index:5;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:stretch;gap:2px;padding:4px;border-radius:999px;
+  background:rgba(18,40,28,.95);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.zbtn{min-width:52px;min-height:50px;border:0;border-radius:999px;background:transparent;color:#eef3ee;cursor:pointer;
+  font-size:1.35rem;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 12px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.zbtn:active{background:rgba(255,255,255,.16)}
+.zbtn:disabled{opacity:.32}
+.zbtn-reset{min-width:92px;font-size:.95rem;font-weight:800;border-inline:1px solid rgba(255,255,255,.16);border-radius:0}
+.zbtn-reset svg{color:#f4c542;flex:none}
 
-  .dhikr {
-    text-align: center;
-    color: #6b8272;
-    font-size: .95rem;
-    margin-top: 14px;
-  }
-
-  .closing { text-align: center; margin-top: 44px; }
-  .ornament { color: #c9a227; font-size: 1.15rem; letter-spacing: 4px; }
-  .ayah {
-    font-family: "Amiri", "Traditional Arabic", Georgia, serif;
-    color: #14532D;
-    font-size: 2rem;
-    font-weight: 800;
-    margin: 10px 0 2px;
-  }
-  .ayah-ref { color: #8aa391; font-size: .9rem; margin-bottom: 10px; }
-
-  @media (max-width: 560px) {
-    body { padding: 20px 12px 32px; }
-    .dua-panel { padding: 28px 20px 32px; }
-    .dua-title { font-size: 1.7rem; }
-    .dua-text { font-size: 1.32rem; line-height: 2.05; }
-    .title-row h1 { font-size: 1.55rem; width: 100%; }
-    .section-banner { font-size: 1.08rem; padding: 14px 12px; }
-    .card { padding: 17px 16px; }
-    .card h2 { font-size: 1.1rem; }
-    .btn { flex: 1 1 auto; text-align: center; padding: 10px 12px; }
-    .ayah { font-size: 1.65rem; }
-  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 
-  <div class="prepared">إعداد مؤمن السيد</div>
-  <div class="dua-please">متنسونيش من صالح دعواتكم🤍</div>
+  <div class="credit">
+    <p class="credit-name">إعداد مؤمن السيد</p>
+    <p class="credit-dua">متنسونيش من صالح دعواتكم🤍</p>
+  </div>
 
-  <section class="dua-panel">
-    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-    <div class="dua-title">دعاء المذاكرة</div>
-    <div class="dua-sub">قبل ما تفتح أي محاضرة، قوله وابدأ على بركة الله</div>
-    <div class="divider">◆</div>
-    <p class="dua-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ فَهْمَ النَّبِيِّينَ، وَحِفْظَ الْمُرْسَلِينَ وَالْمَلَائِكَةِ الْمُقَرَّبِينَ، اللَّهُمَّ اجْعَلْ أَلْسِنَتَنَا عَامِرَةً بِذِكْرِكَ، وَقُلُوبَنَا بِخَشْيَتِكَ، وَأَسْرَارَنَا بِطَاعَتِكَ، إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، <span class="highlight">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</span></p>
+  <section class="dua" aria-labelledby="duaTitle">
+    <p class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    <h1 id="duaTitle">دعاء المذاكرة</h1>
+    <p class="dua-note">قبل ما تفتح أي محاضرة، قوله وابدأ على بركة الله</p>
+    <div class="dua-orn" aria-hidden="true">
+      <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><rect x="3.2" y="3.2" width="7.6" height="7.6" rx="1.2" transform="rotate(45 7 7)"/></svg>
+    </div>
+    <p class="dua-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ فَهْمَ النَّبِيِّينَ، وَحِفْظَ الْمُرْسَلِينَ وَالْمَلَائِكَةِ الْمُقَرَّبِينَ، اللَّهُمَّ اجْعَلْ أَلْسِنَتَنَا عَامِرَةً بِذِكْرِكَ، وَقُلُوبَنَا بِخَشْيَتِكَ، وَأَسْرَارَنَا بِطَاعَتِكَ، إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، <span class="end">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</span></p>
   </section>
 
-  <div class="title-row">
-    <h1>محاضرات الجيولوجيا العامة</h1>
-    <span class="badge badge-mint">8 محاضرات</span>
-    <span class="badge badge-mint">تحميل مباشر PDF</span>
-    <span class="badge badge-cream">الملغي مستبعد</span>
+  <div class="meta">
+    <h2>محاضرات الحفريات والطبقات</h2>
+    <span class="chip g">8 محاضرات</span>
+    <span class="chip g">تحميل مباشر PDF</span>
   </div>
-  <p class="intro">المراجعة دي على المادة كلها، والملغي (الثلاجات والتراكيب الأولية للصخور الرسوبية) مستبعد منها. كل محاضرة تحتها ملخصها وخارطتها الذهنية PDF، دوس وهيتفتح أو يتنزّل على طول.</p>
+  <p class="hint">المحاضرات متقسمة جزئين: الطبقات والحفريات. كل محاضرة تحتها ملخصها وخارطتها الذهنية، دوس على أي واحدة وهتتفتح هنا على طول وكبّرها بصوابعك. وعايز تحمّلها PDF؟ دوس زرار «تحميل الملخص PDF» أو «تحميل الخارطة PDF» اللي تحت كل محاضرة وهيتنزّل الملف كامل مباشرة من Google Drive.</p>
 
-  <div class="section-banner">الجزء الأول — الأرض وعملياتها الخارجية (المحاضرات 1 – 4)</div>
-
-  <article class="card">
-    <h2>محاضرة 1 — نشأة الأرض وطبقاتها والغلاف الجوي والمحيطات</h2>
-    <div class="btn-row">
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1vkLngJaJ0g9CQwtxKa-3RjV5zCayfScl">الملخص PDF</a>
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1uWbKseww28_YriA2iucOmUOsArjkYrYv">الخارطة الذهنية PDF</a>
-    </div>
-  </article>
-  <div class="dhikr">سبحان الله وبحمده 🤍</div>
-
-  <article class="card">
-    <h2>محاضرة 2 — الألواح التكتونية وحدود الألواح</h2>
-    <div class="btn-row">
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1r61eeMfgrlkqGem9-b4AYfJzhaR-Ku71">الملخص PDF</a>
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1__mQ-YPDvJwrU11d_yZLneUbGCIpO_aC">الخارطة الذهنية PDF</a>
-    </div>
-  </article>
-  <div class="dhikr">الحمد لله 🤍</div>
-
-  <article class="card">
-    <h2>محاضرة 3 — التجوية</h2>
-    <div class="btn-row">
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=158peRJal_rnEv8n_rTPQtMY6-sYghg0D">الملخص PDF</a>
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1v4s4-fLaQELyX3QH7Xib7dQfz0fL_4Iz">الخارطة الذهنية PDF</a>
-    </div>
-  </article>
-  <div class="dhikr">الله أكبر 🤍</div>
-
-  <article class="card">
-    <h2>محاضرة 4 — عوامل النقل والترسيب</h2>
-    <div class="btn-row">
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1Mynu_MSGf9dwMSLc1lvOZwvj3Kt5xx48">الملخص PDF</a>
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1Fn1jn571e6pPNHvGo6XeQq8CIx619PSJ">الخارطة الذهنية PDF</a>
-    </div>
-  </article>
-  <div class="dhikr">أستغفر الله 🤍</div>
-
-  <div class="section-banner">الجزء الثاني — الصخور والمعادن والتراكيب (المحاضرات 5 – 8)</div>
-
-  <article class="card">
-    <h2>محاضرة 5 — الصخور ودورة الصخور والمعادن</h2>
-    <div class="btn-row">
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1WWDuiX13H7M_51rNDDmwBjdPTWOctYAd">الملخص PDF</a>
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1kx1sxOPGWf2SQzn5a13BPjOYsGFSf6O-">الخارطة الذهنية PDF</a>
-    </div>
-  </article>
-  <div class="dhikr">لا إله إلا الله 🤍</div>
-
-  <article class="card">
-    <h2>محاضرة 6 — الصخور النارية</h2>
-    <div class="btn-row">
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1OktoLtgNFUd58Wd0FcWAu10SE6i-7JWD">الملخص PDF</a>
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1lmK45T7Dq3xMNV9ZjFY9KP5jJE5wfLVy">الخارطة الذهنية PDF</a>
-    </div>
-  </article>
-  <div class="dhikr">سبحان الله العظيم 🤍</div>
-
-  <article class="card">
-    <h2>محاضرة 7 — الصخور الرسوبية والمتحولة</h2>
-    <div class="btn-row">
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=11ssP2vQK9yBk1m6LW0KX9vtSCeEn6cxP">الملخص PDF</a>
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1Vvwd5tO2ACpgbCopWHhgYnFJt8yb51MW">الخارطة الذهنية PDF</a>
-    </div>
-  </article>
-  <div class="dhikr">حسبنا الله ونعم الوكيل 🤍</div>
-
-  <article class="card">
-    <h2>محاضرة 8 — التراكيب الجيولوجية الثانوية: الطيات والفواصل والفوالق</h2>
-    <div class="btn-row">
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1xD6DXHGsuHjnenVWka60mpaSPpa-xg6p">الملخص PDF</a>
-      <a class="btn" href="https://drive.google.com/uc?export=download&id=1Z195-yUJYqpch6zgHQiOFDRgh67XjH0w">الخارطة الذهنية PDF</a>
-    </div>
-  </article>
-  <div class="dhikr">ما تنساش تصلي على النبي 🤍</div>
-
-  <div class="closing">
-    <div class="ornament">۞ ❁ ۞</div>
-    <div class="ayah">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div>
-    <div class="ayah-ref">[طه: ١١٤]</div>
-    <div class="ornament">۞ ❁ ۞</div>
+  <div class="search" id="searchBox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="ابحث باسم المحاضرة أو الموضوع… مثلًا: عدم التوافق، المضاهاة، طرق الحفظ" aria-label="بحث في المحاضرات" autocomplete="off">
+    <button class="clear" id="clearQ" aria-label="مسح البحث">✕</button>
   </div>
 
+  <nav class="jump" aria-label="أقسام المادة">
+    <a class="strat" href="#strat"><b>جزء الطبقات</b><span>المحاضرات 1 – 7</span></a>
+    <a class="fossils" href="#fossils"><b>جزء الحفريات</b><span>المحاضرة 8</span></a>
+  </nav>
+
+  <section class="part" id="strat" aria-label="جزء الطبقات">
+    <div class="part-head"><div class="pn">1–7</div><div>
+      <h2>جزء الطبقات</h2>
+      <p>من مدخل علم الطبقات ومبادئه السبعة لحد المضاهاة بين الطبقات والعمر المطلق والنشاط الإشعاعي</p>
+    </div></div>
+    <div id="list-strat">
+    <article class="lecture" data-part="strat" data-search="المحاضره 1 1 الطبقات مدخل علم الطبقات ومباديه السبعه الصخور الرسوبيه والسجل الجيولوجي مبادي علم الطبقات stratigraphy beds principles of stratigraphy relative age dating 1- uniformitarianism 2- principle of superposition 3- principle of original horizontality 4- principle of lateral continuity correlation marker beds 5- principle of faunal succession 6- cross cutting relationship 7- principle of inclusion">
+      <div class="lec-head"><div class="num">1</div><div><h3>المحاضرة 1: مدخل علم الطبقات ومبادئه السبعة</h3><div class="sub">ملخص 8 صفحات + خارطة ذهنية صفحة واحدة</div></div></div>
+      <div class="topics"><span>الصخور الرسوبية والسجل الجيولوجي</span><span>مبادئ علم الطبقات</span></div>
+      <div class="docs">
+        <button class="doc" data-open="1:summary" aria-label="افتح ملخص المحاضرة 1"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1Lb09kjOs4vZ776XxigTBZSqOD1U0V70M&sz=w640" alt="الصفحة الأولى من ملخص المحاضرة 1: مدخل علم الطبقات ومبادئه السبعة"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 13h8M8 17h5"/></svg>الملخص</span><span class="d" style="display:block">8 صفحات — الشرح المختصر والتنبيهات</span><span class="open" style="display:block">افتح واقرأ هنا ←</span></button>
+        <button class="doc" data-open="1:mindmap" aria-label="افتح الخارطة الذهنية للمحاضرة 1"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1wsQ35DAh7n7loWusnw0k5F4kN6H0g6VS&sz=w640" alt="الخارطة الذهنية للمحاضرة 1: مدخل علم الطبقات ومبادئه السبعة"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.5 9.8 10M18 6.5 14.2 10M6 17.5 9.8 14M18 17.5 14.2 14"/></svg>الخارطة الذهنية</span><span class="d" style="display:block">صفحة واحدة — المحاضرة كلها في نظرة</span><span class="open" style="display:block">افتح وكبّرها هنا ←</span></button>
+      </div>
+      <div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1kVT2AWKg2nGAiMgo5bR10NJnIeQH79Bo" target="_blank" rel="noopener" aria-label="تحميل ملخص المحاضرة 1 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الملخص PDF</a><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1Ll1BtLYzn9BW1TJ0cl3-9_G2_PbBQdPF" target="_blank" rel="noopener" aria-label="تحميل الخارطة الذهنية للمحاضرة 1 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الخارطة PDF</a></div>
+    </article>
+    <p class="dhikr">سبحان الله 🤍</p>
+    <article class="lecture" data-part="strat" data-search="المحاضره 2 2 الطبقات فروع علم الطبقات والطباقيه الصخريه ووحداتها فروع علم الطبقات دراسه الطباقيه الصخريه الوحدات الطباقيه الصخريه انواع الوحدات الطباقيه الصخريه خطوات استحداث الوحدات الطباقيه الصخريه lithostratigraphy biostratigraphy chronostratigraphy sequence stratigraphy magnetostratigraphy isotopenstratigraphy lithostratigraphy lithostratigraphic unit (rock unit) types of lithostratigraphic units 1- bed 2- member 3- formation 4- group 5- supergroup procedures for establishing lithostratigraphic units">
+      <div class="lec-head"><div class="num">2</div><div><h3>المحاضرة 2: فروع علم الطبقات والطباقية الصخرية ووحداتها</h3><div class="sub">ملخص 9 صفحات + خارطة ذهنية صفحة واحدة</div></div></div>
+      <div class="topics"><span>فروع علم الطبقات</span><span>دراسة الطباقية الصخرية</span><span>الوحدات الطباقية الصخرية</span><span>أنواع الوحدات الطباقية الصخرية</span><span>خطوات استحداث الوحدات الطباقية الصخرية</span></div>
+      <div class="docs">
+        <button class="doc" data-open="2:summary" aria-label="افتح ملخص المحاضرة 2"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1qloWvf7524DLCn7G9lu71SCe9TDH_llM&sz=w640" alt="الصفحة الأولى من ملخص المحاضرة 2: فروع علم الطبقات والطباقية الصخرية ووحداتها"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 13h8M8 17h5"/></svg>الملخص</span><span class="d" style="display:block">9 صفحات — الشرح المختصر والتنبيهات</span><span class="open" style="display:block">افتح واقرأ هنا ←</span></button>
+        <button class="doc" data-open="2:mindmap" aria-label="افتح الخارطة الذهنية للمحاضرة 2"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1ETTuMvtxcTrdKlzepYI42NqHRn4_mjKc&sz=w640" alt="الخارطة الذهنية للمحاضرة 2: فروع علم الطبقات والطباقية الصخرية ووحداتها"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.5 9.8 10M18 6.5 14.2 10M6 17.5 9.8 14M18 17.5 14.2 14"/></svg>الخارطة الذهنية</span><span class="d" style="display:block">صفحة واحدة — المحاضرة كلها في نظرة</span><span class="open" style="display:block">افتح وكبّرها هنا ←</span></button>
+      </div>
+      <div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1BDoEOU3nnuuzpK0KiuIT0Emmo0YcDNDx" target="_blank" rel="noopener" aria-label="تحميل ملخص المحاضرة 2 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الملخص PDF</a><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1ggQN1MTcaZMoGTnXE11k5pNLBMYiVF5a" target="_blank" rel="noopener" aria-label="تحميل الخارطة الذهنية للمحاضرة 2 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الخارطة PDF</a></div>
+    </article>
+    <p class="dhikr">الحمد لله 🤍</p>
+    <article class="lecture" data-part="strat" data-search="المحاضره 3 3 الطبقات اسطح عدم التوافق تعريف سطح عدم التوافق الشواهد التي تدل علي وجود عدم التوافق انواع اسطح عدم التوافق اهميه اسطح عدم التوافق في السجل الزمني الجيولوجي unconformity 1- nonconformity 2- angular unconformity 3- disconformity 4- pseudoconformity hiatus diastem">
+      <div class="lec-head"><div class="num">3</div><div><h3>المحاضرة 3: أسطح عدم التوافق</h3><div class="sub">ملخص 6 صفحات + خارطة ذهنية صفحة واحدة</div></div></div>
+      <div class="topics"><span>تعريف سطح عدم التوافق</span><span>الشواهد التي تدل على وجود عدم التوافق</span><span>أنواع أسطح عدم التوافق</span><span>أهمية أسطح عدم التوافق في السجل الزمني الجيولوجي</span></div>
+      <div class="docs">
+        <button class="doc" data-open="3:summary" aria-label="افتح ملخص المحاضرة 3"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=14K-z5RzJbpAuIOPVYuxNXId0VqIAeTT7&sz=w640" alt="الصفحة الأولى من ملخص المحاضرة 3: أسطح عدم التوافق"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 13h8M8 17h5"/></svg>الملخص</span><span class="d" style="display:block">6 صفحات — الشرح المختصر والتنبيهات</span><span class="open" style="display:block">افتح واقرأ هنا ←</span></button>
+        <button class="doc" data-open="3:mindmap" aria-label="افتح الخارطة الذهنية للمحاضرة 3"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1v2DjqFMOXsVIeKvKYRQ_Rv8hHRfOV6_n&sz=w640" alt="الخارطة الذهنية للمحاضرة 3: أسطح عدم التوافق"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.5 9.8 10M18 6.5 14.2 10M6 17.5 9.8 14M18 17.5 14.2 14"/></svg>الخارطة الذهنية</span><span class="d" style="display:block">صفحة واحدة — المحاضرة كلها في نظرة</span><span class="open" style="display:block">افتح وكبّرها هنا ←</span></button>
+      </div>
+      <div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1Tzu6Y6cewsftxaBOEKF-e8aoSqRmFtNy" target="_blank" rel="noopener" aria-label="تحميل ملخص المحاضرة 3 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الملخص PDF</a><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1VRFqkLKJ4SQuZdghtb0C7P4Y8k-GBPhm" target="_blank" rel="noopener" aria-label="تحميل الخارطة الذهنية للمحاضرة 3 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الخارطة PDF</a></div>
+    </article>
+    <p class="dhikr">الله أكبر 🤍</p>
+    <article class="lecture" data-part="strat" data-search="المحاضره 4 4 الطبقات الطباقيه الحيويه والنطاقات الحيويه دراسه الطباقيه الحيويه الوحدات او النطاقات الطباقيه الحيويه انواع النطاقات الطباقيه الحيويه العلاقه بين الوحدات الطباقيه الحيويه والوحدات الطباقيه الصخريه biostratigraphy correlation index fossils biostratigraphic zone 1- biozone 2- subzone 3- barren intervals 1- range zone taxon-range zone concurrent-range zone 2- interval zone 3- assemblage zone 4- abundance or acme zone 5- lineage zone">
+      <div class="lec-head"><div class="num">4</div><div><h3>المحاضرة 4: الطباقية الحيوية والنطاقات الحيوية</h3><div class="sub">ملخص 11 صفحات + خارطة ذهنية صفحة واحدة</div></div></div>
+      <div class="topics"><span>دراسة الطباقية الحيوية</span><span>الوحدات أو النطاقات الطباقية الحيوية</span><span>أنواع النطاقات الطباقية الحيوية</span><span>العلاقة بين الوحدات الطباقية الحيوية والوحدات الطباقية الصخرية</span></div>
+      <div class="docs">
+        <button class="doc" data-open="4:summary" aria-label="افتح ملخص المحاضرة 4"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1U6kgZWkkGsKx5CzIj722PHSFyk_fUtsw&sz=w640" alt="الصفحة الأولى من ملخص المحاضرة 4: الطباقية الحيوية والنطاقات الحيوية"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 13h8M8 17h5"/></svg>الملخص</span><span class="d" style="display:block">11 صفحات — الشرح المختصر والتنبيهات</span><span class="open" style="display:block">افتح واقرأ هنا ←</span></button>
+        <button class="doc" data-open="4:mindmap" aria-label="افتح الخارطة الذهنية للمحاضرة 4"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1F5IVgd7Ab9S2LRtdfavRqlHlu0ow40xW&sz=w640" alt="الخارطة الذهنية للمحاضرة 4: الطباقية الحيوية والنطاقات الحيوية"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.5 9.8 10M18 6.5 14.2 10M6 17.5 9.8 14M18 17.5 14.2 14"/></svg>الخارطة الذهنية</span><span class="d" style="display:block">صفحة واحدة — المحاضرة كلها في نظرة</span><span class="open" style="display:block">افتح وكبّرها هنا ←</span></button>
+      </div>
+      <div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1XsyJo3B74FvaAiZ7OL4AJ48SUxdCQQih" target="_blank" rel="noopener" aria-label="تحميل ملخص المحاضرة 4 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الملخص PDF</a><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=19J1sH81VvO4AUYy5y7MDaHFkHQgNANU3" target="_blank" rel="noopener" aria-label="تحميل الخارطة الذهنية للمحاضرة 4 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الخارطة PDF</a></div>
+    </article>
+    <p class="dhikr">لا إله إلا الله 🤍</p>
+    <article class="lecture" data-part="strat" data-search="المحاضره 5 5 الطبقات الطباقيه الزمنيه chronostratigraphy تعريف الطباقيه الزمنيه الفرق بين الوحدات الطباقيه الزمنيه والوحدات الزمنيه الجيولوجيه التقسيم الهرمي للوحدات توحيد التسميه الطباقيه العلاقه بين الوحدات الطباقيه الحيويه والوحدات الطباقيه الزمنيه chronostratigraphy chronostratigraphic units synchronous phanerozoic eon cambrian period / cambrian system code of stratigraphic nomenclature isochronous">
+      <div class="lec-head"><div class="num">5</div><div><h3>المحاضرة 5: الطباقية الزمنية Chronostratigraphy</h3><div class="sub">ملخص 4 صفحات + خارطة ذهنية صفحة واحدة</div></div></div>
+      <div class="topics"><span>تعريف الطباقية الزمنية</span><span>الفرق بين الوحدات الطباقية الزمنية والوحدات الزمنية الجيولوجية</span><span>التقسيم الهرمي للوحدات</span><span>توحيد التسمية الطباقية</span><span>العلاقة بين الوحدات الطباقية الحيوية والوحدات الطباقية الزمنية</span></div>
+      <div class="docs">
+        <button class="doc" data-open="5:summary" aria-label="افتح ملخص المحاضرة 5"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1SUk9gWnWHyChWJkdARuV4kIL48UxMUDm&sz=w640" alt="الصفحة الأولى من ملخص المحاضرة 5: الطباقية الزمنية Chronostratigraphy"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 13h8M8 17h5"/></svg>الملخص</span><span class="d" style="display:block">4 صفحات — الشرح المختصر والتنبيهات</span><span class="open" style="display:block">افتح واقرأ هنا ←</span></button>
+        <button class="doc" data-open="5:mindmap" aria-label="افتح الخارطة الذهنية للمحاضرة 5"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1IhpzAqfTmdqYVOKXXPncpkamj0S6lnRX&sz=w640" alt="الخارطة الذهنية للمحاضرة 5: الطباقية الزمنية Chronostratigraphy"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.5 9.8 10M18 6.5 14.2 10M6 17.5 9.8 14M18 17.5 14.2 14"/></svg>الخارطة الذهنية</span><span class="d" style="display:block">صفحة واحدة — المحاضرة كلها في نظرة</span><span class="open" style="display:block">افتح وكبّرها هنا ←</span></button>
+      </div>
+      <div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=13xu9Jr6jDGklnRn7gv66S7LA_Ce181SI" target="_blank" rel="noopener" aria-label="تحميل ملخص المحاضرة 5 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الملخص PDF</a><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1ltEq7208UOzn5OwugZrHmIIeTBjnN-xl" target="_blank" rel="noopener" aria-label="تحميل الخارطة الذهنية للمحاضرة 5 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الخارطة PDF</a></div>
+    </article>
+    <p class="dhikr">لا إله إلا أنت سبحانك إني كنت من الظالمين 🤍</p>
+    <article class="lecture" data-part="strat" data-search="المحاضره 6 6 الطبقات المضاهاه بين الطبقات والسلم الزمني الجيولوجي المضاهاه بين الطبقات 1- المضاهاه الطباقيه الصخريه 2- المضاهاه الطباقيه الحيويه السلم الزمني الجيولوجي correlation william smith (1793) faunal succession قانون المضاهاه لسميث هدفا المضاهاه lithostratigraphic correlation key bed هل طريقه المضاهاه الصخريه تودي دايما الي نتايج صحيحه؟ biostratigraphic correlation هل تعد الحفريات كلها مفيده لاتمام عمليه المضاهاه بين الطبقات في الاماكن المتباعده؟ index fossil well-logs / core samples geologic column">
+      <div class="lec-head"><div class="num">6</div><div><h3>المحاضرة 6: المضاهاة بين الطبقات والسلم الزمني الجيولوجي</h3><div class="sub">ملخص 6 صفحات + خارطة ذهنية صفحة واحدة</div></div></div>
+      <div class="topics"><span>المضاهاة بين الطبقات</span><span>1- المضاهاة الطباقية الصخرية</span><span>2- المضاهاة الطباقية الحيوية</span><span>السلم الزمني الجيولوجي</span></div>
+      <div class="docs">
+        <button class="doc" data-open="6:summary" aria-label="افتح ملخص المحاضرة 6"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1KVajGREEZ9ZI0TM9NJcbFxgZb5sbt_hW&sz=w640" alt="الصفحة الأولى من ملخص المحاضرة 6: المضاهاة بين الطبقات والسلم الزمني الجيولوجي"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 13h8M8 17h5"/></svg>الملخص</span><span class="d" style="display:block">6 صفحات — الشرح المختصر والتنبيهات</span><span class="open" style="display:block">افتح واقرأ هنا ←</span></button>
+        <button class="doc" data-open="6:mindmap" aria-label="افتح الخارطة الذهنية للمحاضرة 6"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=16S8-GegDBa_7cerMEMceOLhcv4PBFhz-&sz=w640" alt="الخارطة الذهنية للمحاضرة 6: المضاهاة بين الطبقات والسلم الزمني الجيولوجي"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.5 9.8 10M18 6.5 14.2 10M6 17.5 9.8 14M18 17.5 14.2 14"/></svg>الخارطة الذهنية</span><span class="d" style="display:block">صفحة واحدة — المحاضرة كلها في نظرة</span><span class="open" style="display:block">افتح وكبّرها هنا ←</span></button>
+      </div>
+      <div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1PjDjrYpigQLaz1hCjpouRUSu_Ams6vUx" target="_blank" rel="noopener" aria-label="تحميل ملخص المحاضرة 6 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الملخص PDF</a><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1omMwPiQdBo3Lv-u7H83J_rCTVjgdngvq" target="_blank" rel="noopener" aria-label="تحميل الخارطة الذهنية للمحاضرة 6 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الخارطة PDF</a></div>
+    </article>
+    <p class="dhikr">أستغفر الله 🤍</p>
+    <article class="lecture" data-part="strat" data-search="المحاضره 7 7 الطبقات العمر المطلق والنشاط الاشعاعي وسايل قياس الزمن الجيولوجي العمر المطلق للصخور اسس تقدير العمر المطلق باستخدام النشاط الاشعاعي للعناصر التحلل الاشعاعي معدل التحلل الاشعاعي مصادر الخطا في تعيين العمر المطلق للصخور geochronology atomic number nuclide isotopes mass number (a) radioactive decay انواع التحلل الاشعاعي alpha decay beta decay electron capture rate of radioactive decay half-life تقدير عمر العينه الجيولوجيه اي الصخور تعطي افضل النتايج؟">
+      <div class="lec-head"><div class="num">7</div><div><h3>المحاضرة 7: العمر المطلق والنشاط الإشعاعي</h3><div class="sub">ملخص 9 صفحات + خارطة ذهنية صفحة واحدة</div></div></div>
+      <div class="topics"><span>وسائل قياس الزمن الجيولوجي</span><span>العمر المطلق للصخور</span><span>أسس تقدير العمر المطلق باستخدام النشاط الإشعاعي للعناصر</span><span>التحلل الإشعاعي</span><span>معدل التحلل الإشعاعي</span><span>مصادر الخطأ في تعيين العمر المطلق للصخور</span></div>
+      <div class="docs">
+        <button class="doc" data-open="7:summary" aria-label="افتح ملخص المحاضرة 7"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1uYNmjRvcTJfNZ9XhvuGk11hclEaxYbLz&sz=w640" alt="الصفحة الأولى من ملخص المحاضرة 7: العمر المطلق والنشاط الإشعاعي"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 13h8M8 17h5"/></svg>الملخص</span><span class="d" style="display:block">9 صفحات — الشرح المختصر والتنبيهات</span><span class="open" style="display:block">افتح واقرأ هنا ←</span></button>
+        <button class="doc" data-open="7:mindmap" aria-label="افتح الخارطة الذهنية للمحاضرة 7"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1DKHAbOLNKxU2XcqebsSf8KXA096ltyRC&sz=w640" alt="الخارطة الذهنية للمحاضرة 7: العمر المطلق والنشاط الإشعاعي"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.5 9.8 10M18 6.5 14.2 10M6 17.5 9.8 14M18 17.5 14.2 14"/></svg>الخارطة الذهنية</span><span class="d" style="display:block">صفحة واحدة — المحاضرة كلها في نظرة</span><span class="open" style="display:block">افتح وكبّرها هنا ←</span></button>
+      </div>
+      <div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1AZX_XGpev3STFdfSQ92bgJpGtnZjP068" target="_blank" rel="noopener" aria-label="تحميل ملخص المحاضرة 7 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الملخص PDF</a><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1iAcKhf8N_1QVpxDu9GSDLMpR8jxJCbKN" target="_blank" rel="noopener" aria-label="تحميل الخارطة الذهنية للمحاضرة 7 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الخارطة PDF</a></div>
+    </article>
+    <p class="dhikr">سبحان الله وبحمده 🤍</p>
+    </div>
+  </section>
+
+  <section class="part fossils" id="fossils" aria-label="جزء الحفريات">
+    <div class="part-head"><div class="pn">8</div><div>
+      <h2>جزء الحفريات</h2>
+      <p>تعريف الحفرية وأهميتها وشروط تكونها وطرق حفظها</p>
+    </div></div>
+    <div id="list-fossils">
+    <article class="lecture" data-part="fossils" data-search="المحاضره 8 8 الحفريات الحفريات: تعريفها وشروط تكونها وطرق حفظها تعريف الحفريه اهميه الحفريات تقسيمه الحفريات الظروف المناسبه لتكوين حفريه طرق الحفظ اولا: البقايا remains fossils age paleoenvironment development vertebrate invertebrate 1) hard skeleton 2) rapid burial mode of preservation remains traces 1- unaltered remains 2- altered remains permineralization recrystallization replacement carbonization mold and cast behavior of organism pseudo-fossils">
+      <div class="lec-head"><div class="num">8</div><div><h3>المحاضرة 8: الحفريات: تعريفها وشروط تكونها وطرق حفظها</h3><div class="sub">ملخص 5 صفحات + خارطة ذهنية صفحة واحدة</div></div></div>
+      <div class="topics"><span>تعريف الحفرية</span><span>أهمية الحفريات</span><span>تقسيمة الحفريات</span><span>الظروف المناسبة لتكوين حفرية</span><span>طرق الحفظ</span><span>أولًا: البقايا Remains</span></div>
+      <div class="docs">
+        <button class="doc" data-open="8:summary" aria-label="افتح ملخص المحاضرة 8"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1OiS8vCiFLi_VxictNS2BFKrVFF1KZD7p&sz=w640" alt="الصفحة الأولى من ملخص المحاضرة 8: الحفريات: تعريفها وشروط تكونها وطرق حفظها"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 13h8M8 17h5"/></svg>الملخص</span><span class="d" style="display:block">5 صفحات — الشرح المختصر والتنبيهات</span><span class="open" style="display:block">افتح واقرأ هنا ←</span></button>
+        <button class="doc" data-open="8:mindmap" aria-label="افتح الخارطة الذهنية للمحاضرة 8"><span class="thumb"><img loading="lazy" decoding="async" width="480" height="360" src="https://drive.google.com/thumbnail?id=1Il3KxQ35AxL80PUqFq5FOg4C_i8PApmK&sz=w640" alt="الخارطة الذهنية للمحاضرة 8: الحفريات: تعريفها وشروط تكونها وطرق حفظها"></span><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.5 9.8 10M18 6.5 14.2 10M6 17.5 9.8 14M18 17.5 14.2 14"/></svg>الخارطة الذهنية</span><span class="d" style="display:block">صفحة واحدة — المحاضرة كلها في نظرة</span><span class="open" style="display:block">افتح وكبّرها هنا ←</span></button>
+      </div>
+      <div class="pdf-row"><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1d8W5saBF7Af2s9aNCgdwYDld9dK2vSdp" target="_blank" rel="noopener" aria-label="تحميل ملخص المحاضرة 8 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الملخص PDF</a><a class="pdf-btn" href="https://drive.google.com/uc?export=download&id=1Lcfo1F5PdHPq0K07NxkY0bemrip2IXz0" target="_blank" rel="noopener" aria-label="تحميل الخارطة الذهنية للمحاضرة 8 PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل الخارطة PDF</a></div>
+    </article>
+    </div>
+  </section>
+
+  <div class="empty" id="empty"><b>مفيش محاضرة بالاسم ده</b>جرّب كلمة تانية، أو امسح البحث عشان تشوف التمن محاضرات كلهم.</div>
+
+  <p class="salat">ما تنساش تصلي على النبي 🤍</p>
+
+  <footer class="foot" aria-label="آية ختامية">
+    <p class="orn" aria-hidden="true">۞ ❁ ۞</p>
+    <p class="ayah">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</p>
+    <p class="ref">[طه: ١١٤]</p>
+    <p class="orn" aria-hidden="true">۞ ❁ ۞</p>
+  </footer>
+</main>
+
+<!-- القارئ وتنبيه الحفظ -->
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerName">
+  <div class="reader-bar">
+    <button class="rbtn" id="readerClose" aria-label="اقفل وارجع للمحاضرات">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="reader-title"><b id="readerName"></b><span id="readerSub"></span></div>
+    <a class="rbtn pdf" id="readerSave" href="#" target="_blank" rel="noopener" aria-label="تحميل PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+      تحميل PDF
+    </a>
+  </div>
+  <div class="reader-scroll" id="readerScroll">
+    <div class="save-hint" id="saveHint" hidden>احفظ الصفحات كصور من هنا: تحت كل صفحة فيه زرار أصفر «احفظ الصفحة دي كصورة» — دوس عليه وهيفتحلك درايف ينزّل صورة الصفحة دي على موبايلك. كرّرها مع كل صفحة عايزها.</div>
+    <div class="reader-pages" id="readerPages"></div>
+    <div class="reader-end" id="readerEnd"></div>
+  </div>
+  <div class="zoom-bar" role="group" aria-label="التحكم في حجم الصفحة">
+    <button type="button" class="zbtn" id="zoomOut" aria-label="صغّر شوية">−</button>
+    <button type="button" class="zbtn zbtn-reset" id="zoomReset" aria-label="ارجع للحجم الأصلي">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M16 21h3a2 2 0 0 0 2-2v-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
+      <span id="zoomPct">100%</span>
+    </button>
+    <button type="button" class="zbtn" id="zoomIn" aria-label="كبّر شوية">+</button>
+  </div>
 </div>
+
+
+<script>window.PAGE_IMAGES={"l1-1.jpg": "https://drive.google.com/thumbnail?id=1Lb09kjOs4vZ776XxigTBZSqOD1U0V70M&sz=w1100", "l1-2.jpg": "https://drive.google.com/thumbnail?id=13i9joZ5i4eY28w_YEIon8IzLrvhwQMY4&sz=w1100", "l1-3.jpg": "https://drive.google.com/thumbnail?id=1bNGqDl6SMUDuBfbumUaaXTkrwHU0AX--&sz=w1100", "l1-4.jpg": "https://drive.google.com/thumbnail?id=1yTg5W532fWv9oToNGiE-alMxUKvKz--V&sz=w1100", "l1-5.jpg": "https://drive.google.com/thumbnail?id=1tiHtpcic-nJk5yafxWkynQssnb6N0X86&sz=w1100", "l1-6.jpg": "https://drive.google.com/thumbnail?id=1cw8ExXLbuD4Ilr2ndMuGLO7yz95RX8su&sz=w1100", "l1-7.jpg": "https://drive.google.com/thumbnail?id=1R5WWZcE8XGLM_xbk7wXkkBI5OWxyyYrc&sz=w1100", "l1-8.jpg": "https://drive.google.com/thumbnail?id=1aVpe3iwWlV6x-vue2gfCLOMg9MN2RP3Y&sz=w1100", "l1-map-1.jpg": "https://drive.google.com/thumbnail?id=1wsQ35DAh7n7loWusnw0k5F4kN6H0g6VS&sz=w1100", "l2-1.jpg": "https://drive.google.com/thumbnail?id=1qloWvf7524DLCn7G9lu71SCe9TDH_llM&sz=w1100", "l2-2.jpg": "https://drive.google.com/thumbnail?id=1TnPPTDMB2WjQmQJmN7UJlXZJXYrYXI9J&sz=w1100", "l2-3.jpg": "https://drive.google.com/thumbnail?id=1GbxDt4_wOorlXND2drq1kpUInG8LPEQ1&sz=w1100", "l2-4.jpg": "https://drive.google.com/thumbnail?id=1W5b1rLhdK0GhJ3_09Fyo7tikZK-AV0vl&sz=w1100", "l2-5.jpg": "https://drive.google.com/thumbnail?id=1zbTzv3dBbtIuJQ6BfpLDqV8f9ViXdsq5&sz=w1100", "l2-6.jpg": "https://drive.google.com/thumbnail?id=1QhSMQRwh_X103qbzNFLEJ71TLmTQE3Y3&sz=w1100", "l2-7.jpg": "https://drive.google.com/thumbnail?id=1calb0PM9lL1KhAzB6_6UtnqEZS_WzBQn&sz=w1100", "l2-8.jpg": "https://drive.google.com/thumbnail?id=1RgNUcGklQc0yoUypAl7P5oKSN-CBtAYy&sz=w1100", "l2-9.jpg": "https://drive.google.com/thumbnail?id=1Dw2-OZdsDwiDpxSIx3L5_-A-0qCwEShf&sz=w1100", "l2-map-1.jpg": "https://drive.google.com/thumbnail?id=1ETTuMvtxcTrdKlzepYI42NqHRn4_mjKc&sz=w1100", "l3-1.jpg": "https://drive.google.com/thumbnail?id=14K-z5RzJbpAuIOPVYuxNXId0VqIAeTT7&sz=w1100", "l3-2.jpg": "https://drive.google.com/thumbnail?id=1n7T8w7u4-KHrEquJg3ut1GQn6-cR7FHG&sz=w1100", "l3-3.jpg": "https://drive.google.com/thumbnail?id=1RUdkQ7EuXYXDQVpEh7zZ0QMTh1czesEl&sz=w1100", "l3-4.jpg": "https://drive.google.com/thumbnail?id=1YjU3pGQUn_hYwISk-5ddDkQUgojPYzDC&sz=w1100", "l3-5.jpg": "https://drive.google.com/thumbnail?id=1GwteB0VBCZ-GpKnghwzvaQ2X6b00KihS&sz=w1100", "l3-6.jpg": "https://drive.google.com/thumbnail?id=1gGtYvCbshxJFIVC89GgzFri_gSQ3zpTz&sz=w1100", "l3-map-1.jpg": "https://drive.google.com/thumbnail?id=1v2DjqFMOXsVIeKvKYRQ_Rv8hHRfOV6_n&sz=w1100", "l4-1.jpg": "https://drive.google.com/thumbnail?id=1U6kgZWkkGsKx5CzIj722PHSFyk_fUtsw&sz=w1100", "l4-10.jpg": "https://drive.google.com/thumbnail?id=1fVBreQu2g5tU2peyEdc7_S5OBEvF_yeb&sz=w1100", "l4-11.jpg": "https://drive.google.com/thumbnail?id=1-a33EE-hxOmAUKm5ozAc9JKwm8VA9xXJ&sz=w1100", "l4-2.jpg": "https://drive.google.com/thumbnail?id=15xnV2i70puH_d0yeYpoWxU5h9LYMDmfJ&sz=w1100", "l4-3.jpg": "https://drive.google.com/thumbnail?id=1tGSQD3raVmnbZh1gGA7Q4-TEaSzq3jPY&sz=w1100", "l4-4.jpg": "https://drive.google.com/thumbnail?id=1X1wFpIBzkfHDkB9ckJ5TJ3lcr4BBbKP4&sz=w1100", "l4-5.jpg": "https://drive.google.com/thumbnail?id=18JphjwnE_a3LM_Op4Toa0k0L4BV9Z2e4&sz=w1100", "l4-6.jpg": "https://drive.google.com/thumbnail?id=1YpWtqXXWa1kinUS0ul2lrHrHNyDfjFpJ&sz=w1100", "l4-7.jpg": "https://drive.google.com/thumbnail?id=1Sd3Py1tKmQ6T8VuhHvX5alzv65DyfUFO&sz=w1100", "l4-8.jpg": "https://drive.google.com/thumbnail?id=11GSkkGYBWd7NFsrYuY61XpRjvjR6aKSK&sz=w1100", "l4-9.jpg": "https://drive.google.com/thumbnail?id=1So_0L-BksE1dgDEBMUaTFBYE0o3bfhoR&sz=w1100", "l4-map-1.jpg": "https://drive.google.com/thumbnail?id=1F5IVgd7Ab9S2LRtdfavRqlHlu0ow40xW&sz=w1100", "l5-1.jpg": "https://drive.google.com/thumbnail?id=1SUk9gWnWHyChWJkdARuV4kIL48UxMUDm&sz=w1100", "l5-2.jpg": "https://drive.google.com/thumbnail?id=1RCHOlNiout_6KtuJHcviev4TKrtNVUsk&sz=w1100", "l5-3.jpg": "https://drive.google.com/thumbnail?id=195eVS6mtP0lmZdSyANfdw7WGzkcMSWbd&sz=w1100", "l5-4.jpg": "https://drive.google.com/thumbnail?id=1OkRT3zhfiaUHwb15yzrXUElfSrtEOQ1W&sz=w1100", "l5-map-1.jpg": "https://drive.google.com/thumbnail?id=1IhpzAqfTmdqYVOKXXPncpkamj0S6lnRX&sz=w1100", "l6-1.jpg": "https://drive.google.com/thumbnail?id=1KVajGREEZ9ZI0TM9NJcbFxgZb5sbt_hW&sz=w1100", "l6-2.jpg": "https://drive.google.com/thumbnail?id=1zxgLhzEg7lXINmkYB1cKxSjMcwNlrDiC&sz=w1100", "l6-3.jpg": "https://drive.google.com/thumbnail?id=1WwIDPpax7aiINdx7xUqR9tWC1IeWHdjj&sz=w1100", "l6-4.jpg": "https://drive.google.com/thumbnail?id=13uGpKkPLK7uhrKD9hf1foooMMVtXwZag&sz=w1100", "l6-5.jpg": "https://drive.google.com/thumbnail?id=1-n8CtALrGdZQ0hk8H6EZIfs9cJ9913Jp&sz=w1100", "l6-6.jpg": "https://drive.google.com/thumbnail?id=1IZO2x34IyNTXqRApTlnMAysOZc1_FPDH&sz=w1100", "l6-map-1.jpg": "https://drive.google.com/thumbnail?id=16S8-GegDBa_7cerMEMceOLhcv4PBFhz-&sz=w1100", "l7-1.jpg": "https://drive.google.com/thumbnail?id=1uYNmjRvcTJfNZ9XhvuGk11hclEaxYbLz&sz=w1100", "l7-2.jpg": "https://drive.google.com/thumbnail?id=1TCplu-XT3bgYU1Hv8yEpXR3meJwM2Nx4&sz=w1100", "l7-3.jpg": "https://drive.google.com/thumbnail?id=1BIxHvx6RAq8mPHr6zq28CJ8Uw82PZfPM&sz=w1100", "l7-4.jpg": "https://drive.google.com/thumbnail?id=1b0KFYamNwAn1-mAXeOLzgG4NiKHbbkrn&sz=w1100", "l7-5.jpg": "https://drive.google.com/thumbnail?id=1Ta97Jz1nhDeoPhdko5OCCmicKH6TioAp&sz=w1100", "l7-6.jpg": "https://drive.google.com/thumbnail?id=1qxlwBuk3R4aWMbFXYN39cdbhMlwVtNfX&sz=w1100", "l7-7.jpg": "https://drive.google.com/thumbnail?id=1f5PuoB4VPEXEiHC2BlvQSGPmsk4yW7Az&sz=w1100", "l7-8.jpg": "https://drive.google.com/thumbnail?id=1cb6G1Tk1uNHPv-UBbfu-iBNenipYKgmr&sz=w1100", "l7-9.jpg": "https://drive.google.com/thumbnail?id=1ql8OuwnRciGL40uwk-9nI6Hky6GzWpk7&sz=w1100", "l7-map-1.jpg": "https://drive.google.com/thumbnail?id=1DKHAbOLNKxU2XcqebsSf8KXA096ltyRC&sz=w1100", "l8-1.jpg": "https://drive.google.com/thumbnail?id=1OiS8vCiFLi_VxictNS2BFKrVFF1KZD7p&sz=w1100", "l8-2.jpg": "https://drive.google.com/thumbnail?id=1lAB5EnbyMPQ_brBU8J-bhVxqmz0lw5Uo&sz=w1100", "l8-3.jpg": "https://drive.google.com/thumbnail?id=1wmL1F6hL2_jKCm1eVXavsv61XK0hh0QR&sz=w1100", "l8-4.jpg": "https://drive.google.com/thumbnail?id=1MCkcu_eVUzQPPnkez6A4NtPQhwz-J88n&sz=w1100", "l8-5.jpg": "https://drive.google.com/thumbnail?id=1rzbkSgss_mpLMZHou5NJBBgHMoxaLRvd&sz=w1100", "l8-map-1.jpg": "https://drive.google.com/thumbnail?id=1Il3KxQ35AxL80PUqFq5FOg4C_i8PApmK&sz=w1100"};</script>
+<script>
+var LECTURES = [
+ {
+  "n": 1,
+  "part": "strat",
+  "title": "مدخل علم الطبقات ومبادئه السبعة",
+  "pages": 8,
+  "map": 1,
+  "topics": [
+   "الصخور الرسوبية والسجل الجيولوجي",
+   "مبادئ علم الطبقات"
+  ]
+ },
+ {
+  "n": 2,
+  "part": "strat",
+  "title": "فروع علم الطبقات والطباقية الصخرية ووحداتها",
+  "pages": 9,
+  "map": 1,
+  "topics": [
+   "فروع علم الطبقات",
+   "دراسة الطباقية الصخرية",
+   "الوحدات الطباقية الصخرية",
+   "أنواع الوحدات الطباقية الصخرية",
+   "خطوات استحداث الوحدات الطباقية الصخرية"
+  ]
+ },
+ {
+  "n": 3,
+  "part": "strat",
+  "title": "أسطح عدم التوافق",
+  "pages": 6,
+  "map": 1,
+  "topics": [
+   "تعريف سطح عدم التوافق",
+   "الشواهد التي تدل على وجود عدم التوافق",
+   "أنواع أسطح عدم التوافق",
+   "أهمية أسطح عدم التوافق في السجل الزمني الجيولوجي"
+  ]
+ },
+ {
+  "n": 4,
+  "part": "strat",
+  "title": "الطباقية الحيوية والنطاقات الحيوية",
+  "pages": 11,
+  "map": 1,
+  "topics": [
+   "دراسة الطباقية الحيوية",
+   "الوحدات أو النطاقات الطباقية الحيوية",
+   "أنواع النطاقات الطباقية الحيوية",
+   "العلاقة بين الوحدات الطباقية الحيوية والوحدات الطباقية الصخرية"
+  ]
+ },
+ {
+  "n": 5,
+  "part": "strat",
+  "title": "الطباقية الزمنية Chronostratigraphy",
+  "pages": 4,
+  "map": 1,
+  "topics": [
+   "تعريف الطباقية الزمنية",
+   "الفرق بين الوحدات الطباقية الزمنية والوحدات الزمنية الجيولوجية",
+   "التقسيم الهرمي للوحدات",
+   "توحيد التسمية الطباقية",
+   "العلاقة بين الوحدات الطباقية الحيوية والوحدات الطباقية الزمنية"
+  ]
+ },
+ {
+  "n": 6,
+  "part": "strat",
+  "title": "المضاهاة بين الطبقات والسلم الزمني الجيولوجي",
+  "pages": 6,
+  "map": 1,
+  "topics": [
+   "المضاهاة بين الطبقات",
+   "1- المضاهاة الطباقية الصخرية",
+   "2- المضاهاة الطباقية الحيوية",
+   "السلم الزمني الجيولوجي"
+  ]
+ },
+ {
+  "n": 7,
+  "part": "strat",
+  "title": "العمر المطلق والنشاط الإشعاعي",
+  "pages": 9,
+  "map": 1,
+  "topics": [
+   "وسائل قياس الزمن الجيولوجي",
+   "العمر المطلق للصخور",
+   "أسس تقدير العمر المطلق باستخدام النشاط الإشعاعي للعناصر",
+   "التحلل الإشعاعي",
+   "معدل التحلل الإشعاعي",
+   "مصادر الخطأ في تعيين العمر المطلق للصخور"
+  ]
+ },
+ {
+  "n": 8,
+  "part": "fossils",
+  "title": "الحفريات: تعريفها وشروط تكونها وطرق حفظها",
+  "pages": 5,
+  "map": 1,
+  "topics": [
+   "تعريف الحفرية",
+   "أهمية الحفريات",
+   "تقسيمة الحفريات",
+   "الظروف المناسبة لتكوين حفرية",
+   "طرق الحفظ",
+   "أولًا: البقايا Remains"
+  ]
+ }
+];
+
+var ICON_DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 13h8M8 17h5"/></svg>';
+var ICON_MAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.5 9.8 10M18 6.5 14.2 10M6 17.5 9.8 14M18 17.5 14.2 14"/></svg>';
+var ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>';
+
+function pagesWord(n){ return n===1 ? "صفحة واحدة" : n===2 ? "صفحتين" : n + " صفحات"; }
+function lecture(n){ for(var i=0;i<LECTURES.length;i++) if(LECTURES[i].n===n) return LECTURES[i]; return null; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+function docLabel(l,kind){ return (kind==="summary" ? "ملخص المحاضرة " : "خارطة المحاضرة ") + l.n + ": " + l.title; }
+
+/* كروت المحاضرات مكتوبة في الصفحة نفسها، فالمحتوى بيظهر من أول لحظة من غير ما يستنى الجافاسكريبت */
+
+/* البحث: بيخفي الجزء اللي مفيهوش نتايج */
+function normalize(s){
+  return (s||"").toLowerCase()
+    .replace(/[ً-ٰٟ]/g,"").replace(/ـ/g,"")
+    .replace(/[إأآا]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s+/g," ").trim();
+}
+var q = document.getElementById("q"), searchBox = document.getElementById("searchBox"), empty = document.getElementById("empty");
+q.addEventListener("input", function(){
+  var v = normalize(q.value);
+  searchBox.classList.toggle("has", q.value.length>0);
+  var shown = {strat:0, fossils:0};
+  document.querySelectorAll(".lecture").forEach(function(el){
+    var ok = !v || v.split(" ").every(function(w){ return el.dataset.search.indexOf(w) !== -1; });
+    el.style.display = ok ? "" : "none";
+    if(ok) shown[el.dataset.part]++;
+  });
+  document.getElementById("strat").style.display = shown.strat ? "" : "none";
+  document.getElementById("fossils").style.display = shown.fossils ? "" : "none";
+  empty.style.display = (shown.strat+shown.fossils) ? "none" : "block";
+});
+document.getElementById("clearQ").addEventListener("click", function(){
+  q.value=""; q.dispatchEvent(new Event("input")); q.focus();
+});
+
+/* ============ القارئ ============
+   الصفحات صور جوه الصفحة نفسها، وتحت كل صفحة زرار حفظ أصفر.
+   الزوم بخطوات 20% لحد 300%، والقرصة والدوسة المزدوجة
+   بيكبّروا حوالين صوابعك، والدوس على النسبة بيرجّع الأصل. */
+var reader=document.getElementById("reader"), readerScroll=document.getElementById("readerScroll"),
+    readerPages=document.getElementById("readerPages"), readerEnd=document.getElementById("readerEnd"),
+    readerName=document.getElementById("readerName"), readerSub=document.getElementById("readerSub"),
+    readerSave=document.getElementById("readerSave"), zoomPct=document.getElementById("zoomPct"),
+    zoomInBtn=document.getElementById("zoomIn"), zoomOutBtn=document.getElementById("zoomOut");
+var SCALE_MIN=1, SCALE_MAX=3, SCALE_STEP=0.2;
+var scale=1, current=null, lastFocus=null;
+
+function baseWidth(){ return Math.min(readerScroll.clientWidth-20, 760); }
+function applyScale(){
+  if(scale<=1.001){ scale=1; readerPages.classList.remove("zoomed"); readerPages.style.width=""; }
+  else { readerPages.classList.add("zoomed"); readerPages.style.width=Math.round(baseWidth()*scale)+"px"; }
+  zoomPct.textContent=Math.round(scale*100)+"%";
+  zoomInBtn.disabled = scale>=SCALE_MAX-0.001;
+  zoomOutBtn.disabled = scale<=1.001;
+}
+function setScale(next, fx, fy){
+  next=Math.min(SCALE_MAX, Math.max(SCALE_MIN, next));
+  if(Math.abs(next-scale)<0.0005){ applyScale(); return; }
+  var sr=readerScroll.getBoundingClientRect();
+  if(fx==null){ fx=sr.width/2; fy=sr.height/2; }
+  var pr=readerPages.getBoundingClientRect();
+  var fracX=pr.width ? (fx-(pr.left-sr.left))/pr.width : .5;
+  var fracY=pr.height ? (fy-(pr.top-sr.top))/pr.height : 0;
+  scale=next; applyScale();
+  var nr=readerPages.getBoundingClientRect();
+  readerScroll.scrollLeft -= (fx-fracX*nr.width)-(nr.left-sr.left);
+  readerScroll.scrollTop  -= (fy-fracY*nr.height)-(nr.top-sr.top);
+}
+zoomInBtn.addEventListener("click", function(){ setScale(scale+SCALE_STEP); });
+zoomOutBtn.addEventListener("click", function(){ setScale(scale-SCALE_STEP); });
+document.getElementById("zoomReset").addEventListener("click", function(){ setScale(1); });
+document.addEventListener("keydown", function(e){
+  if(reader.hidden) return;
+  if(e.key==="+"||e.key==="=") setScale(scale+SCALE_STEP);
+  else if(e.key==="-") setScale(scale-SCALE_STEP);
+  else if(e.key==="0") setScale(1);
+});
+readerScroll.addEventListener("wheel", function(e){
+  if(!e.ctrlKey && !e.metaKey) return;
+  e.preventDefault();
+  var sr=readerScroll.getBoundingClientRect();
+  setScale(scale*(e.deltaY<0?1.1:1/1.1), e.clientX-sr.left, e.clientY-sr.top);
+}, {passive:false});
+window.addEventListener("resize", function(){ if(!reader.hidden && scale>1) applyScale(); });
+
+var pinch=null, tapStart=null, lastTap=null;
+function touchDist(t){ var dx=t[0].clientX-t[1].clientX, dy=t[0].clientY-t[1].clientY; return Math.sqrt(dx*dx+dy*dy); }
+readerScroll.addEventListener("touchstart", function(e){
+  if(e.touches.length===2){ pinch={d:touchDist(e.touches), s:scale}; tapStart=null; lastTap=null; e.preventDefault(); }
+  else if(e.touches.length===1){ tapStart={t:Date.now(), x:e.touches[0].clientX, y:e.touches[0].clientY}; }
+}, {passive:false});
+readerScroll.addEventListener("touchmove", function(e){
+  if(!pinch || e.touches.length!==2) return;
+  e.preventDefault();
+  var sr=readerScroll.getBoundingClientRect();
+  setScale(pinch.s*touchDist(e.touches)/pinch.d,
+    (e.touches[0].clientX+e.touches[1].clientX)/2-sr.left,
+    (e.touches[0].clientY+e.touches[1].clientY)/2-sr.top);
+}, {passive:false});
+function touchDone(e){
+  if(e.touches.length<2) pinch=null;
+  if(e.type!=="touchend" || e.touches.length!==0 || !tapStart) return;
+  var t=e.changedTouches[0], now=Date.now();
+  var moved=Math.sqrt(Math.pow(t.clientX-tapStart.x,2)+Math.pow(t.clientY-tapStart.y,2));
+  var wasTap=now-tapStart.t<300 && moved<12 && !e.target.closest("button,a");
+  tapStart=null;
+  if(!wasTap){ lastTap=null; return; }
+  if(lastTap && now-lastTap.t<350 &&
+     Math.sqrt(Math.pow(t.clientX-lastTap.x,2)+Math.pow(t.clientY-lastTap.y,2))<48){
+    e.preventDefault(); lastTap=null;
+    var sr=readerScroll.getBoundingClientRect();
+    if(scale>1.05) setScale(1); else setScale(1.8, t.clientX-sr.left, t.clientY-sr.top);
+  } else lastTap={t:now, x:t.clientX, y:t.clientY};
+}
+readerScroll.addEventListener("touchend", touchDone, {passive:false});
+readerScroll.addEventListener("touchcancel", touchDone, {passive:false});
+
+/* صور الصفحات على درايف: الزرار رابط تنزيل مباشر لصورة الصفحة دي بالذات،
+   من غير أي وسيط أو اعتراض للضغطة. */
+var PDF_DRIVE_IDS={"1:summary": "1kVT2AWKg2nGAiMgo5bR10NJnIeQH79Bo", "1:mindmap": "1Ll1BtLYzn9BW1TJ0cl3-9_G2_PbBQdPF", "2:summary": "1BDoEOU3nnuuzpK0KiuIT0Emmo0YcDNDx", "2:mindmap": "1ggQN1MTcaZMoGTnXE11k5pNLBMYiVF5a", "3:summary": "1Tzu6Y6cewsftxaBOEKF-e8aoSqRmFtNy", "3:mindmap": "1VRFqkLKJ4SQuZdghtb0C7P4Y8k-GBPhm", "4:summary": "1XsyJo3B74FvaAiZ7OL4AJ48SUxdCQQih", "4:mindmap": "19J1sH81VvO4AUYy5y7MDaHFkHQgNANU3", "5:summary": "13xu9Jr6jDGklnRn7gv66S7LA_Ce181SI", "5:mindmap": "1ltEq7208UOzn5OwugZrHmIIeTBjnN-xl", "6:summary": "1PjDjrYpigQLaz1hCjpouRUSu_Ams6vUx", "6:mindmap": "1omMwPiQdBo3Lv-u7H83J_rCTVjgdngvq", "7:summary": "1AZX_XGpev3STFdfSQ92bgJpGtnZjP068", "7:mindmap": "1iAcKhf8N_1QVpxDu9GSDLMpR8jxJCbKN", "8:summary": "1d8W5saBF7Af2s9aNCgdwYDld9dK2vSdp", "8:mindmap": "1Lcfo1F5PdHPq0K07NxkY0bemrip2IXz0"};
+var DRIVE_IDS={
+ "lecture-1-summary-1":"1Lb09kjOs4vZ776XxigTBZSqOD1U0V70M",
+ "lecture-1-summary-2":"13i9joZ5i4eY28w_YEIon8IzLrvhwQMY4",
+ "lecture-1-summary-3":"1bNGqDl6SMUDuBfbumUaaXTkrwHU0AX--",
+ "lecture-1-summary-4":"1yTg5W532fWv9oToNGiE-alMxUKvKz--V",
+ "lecture-1-summary-5":"1tiHtpcic-nJk5yafxWkynQssnb6N0X86",
+ "lecture-1-summary-6":"1cw8ExXLbuD4Ilr2ndMuGLO7yz95RX8su",
+ "lecture-1-summary-7":"1R5WWZcE8XGLM_xbk7wXkkBI5OWxyyYrc",
+ "lecture-1-summary-8":"1aVpe3iwWlV6x-vue2gfCLOMg9MN2RP3Y",
+ "lecture-1-mindmap-1":"1wsQ35DAh7n7loWusnw0k5F4kN6H0g6VS",
+ "lecture-2-summary-1":"1qloWvf7524DLCn7G9lu71SCe9TDH_llM",
+ "lecture-2-summary-2":"1TnPPTDMB2WjQmQJmN7UJlXZJXYrYXI9J",
+ "lecture-2-summary-3":"1GbxDt4_wOorlXND2drq1kpUInG8LPEQ1",
+ "lecture-2-summary-4":"1W5b1rLhdK0GhJ3_09Fyo7tikZK-AV0vl",
+ "lecture-2-summary-5":"1zbTzv3dBbtIuJQ6BfpLDqV8f9ViXdsq5",
+ "lecture-2-summary-6":"1QhSMQRwh_X103qbzNFLEJ71TLmTQE3Y3",
+ "lecture-2-summary-7":"1calb0PM9lL1KhAzB6_6UtnqEZS_WzBQn",
+ "lecture-2-summary-8":"1RgNUcGklQc0yoUypAl7P5oKSN-CBtAYy",
+ "lecture-2-summary-9":"1Dw2-OZdsDwiDpxSIx3L5_-A-0qCwEShf",
+ "lecture-2-mindmap-1":"1ETTuMvtxcTrdKlzepYI42NqHRn4_mjKc",
+ "lecture-3-summary-1":"14K-z5RzJbpAuIOPVYuxNXId0VqIAeTT7",
+ "lecture-3-summary-2":"1n7T8w7u4-KHrEquJg3ut1GQn6-cR7FHG",
+ "lecture-3-summary-3":"1RUdkQ7EuXYXDQVpEh7zZ0QMTh1czesEl",
+ "lecture-3-summary-4":"1YjU3pGQUn_hYwISk-5ddDkQUgojPYzDC",
+ "lecture-3-summary-5":"1GwteB0VBCZ-GpKnghwzvaQ2X6b00KihS",
+ "lecture-3-summary-6":"1gGtYvCbshxJFIVC89GgzFri_gSQ3zpTz",
+ "lecture-3-mindmap-1":"1v2DjqFMOXsVIeKvKYRQ_Rv8hHRfOV6_n",
+ "lecture-4-summary-1":"1U6kgZWkkGsKx5CzIj722PHSFyk_fUtsw",
+ "lecture-4-summary-2":"15xnV2i70puH_d0yeYpoWxU5h9LYMDmfJ",
+ "lecture-4-summary-3":"1tGSQD3raVmnbZh1gGA7Q4-TEaSzq3jPY",
+ "lecture-4-summary-4":"1X1wFpIBzkfHDkB9ckJ5TJ3lcr4BBbKP4",
+ "lecture-4-summary-5":"18JphjwnE_a3LM_Op4Toa0k0L4BV9Z2e4",
+ "lecture-4-summary-6":"1YpWtqXXWa1kinUS0ul2lrHrHNyDfjFpJ",
+ "lecture-4-summary-7":"1Sd3Py1tKmQ6T8VuhHvX5alzv65DyfUFO",
+ "lecture-4-summary-8":"11GSkkGYBWd7NFsrYuY61XpRjvjR6aKSK",
+ "lecture-4-summary-9":"1So_0L-BksE1dgDEBMUaTFBYE0o3bfhoR",
+ "lecture-4-summary-10":"1fVBreQu2g5tU2peyEdc7_S5OBEvF_yeb",
+ "lecture-4-summary-11":"1-a33EE-hxOmAUKm5ozAc9JKwm8VA9xXJ",
+ "lecture-4-mindmap-1":"1F5IVgd7Ab9S2LRtdfavRqlHlu0ow40xW",
+ "lecture-5-summary-1":"1SUk9gWnWHyChWJkdARuV4kIL48UxMUDm",
+ "lecture-5-summary-2":"1RCHOlNiout_6KtuJHcviev4TKrtNVUsk",
+ "lecture-5-summary-3":"195eVS6mtP0lmZdSyANfdw7WGzkcMSWbd",
+ "lecture-5-summary-4":"1OkRT3zhfiaUHwb15yzrXUElfSrtEOQ1W",
+ "lecture-5-mindmap-1":"1IhpzAqfTmdqYVOKXXPncpkamj0S6lnRX",
+ "lecture-6-summary-1":"1KVajGREEZ9ZI0TM9NJcbFxgZb5sbt_hW",
+ "lecture-6-summary-2":"1zxgLhzEg7lXINmkYB1cKxSjMcwNlrDiC",
+ "lecture-6-summary-3":"1WwIDPpax7aiINdx7xUqR9tWC1IeWHdjj",
+ "lecture-6-summary-4":"13uGpKkPLK7uhrKD9hf1foooMMVtXwZag",
+ "lecture-6-summary-5":"1-n8CtALrGdZQ0hk8H6EZIfs9cJ9913Jp",
+ "lecture-6-summary-6":"1IZO2x34IyNTXqRApTlnMAysOZc1_FPDH",
+ "lecture-6-mindmap-1":"16S8-GegDBa_7cerMEMceOLhcv4PBFhz-",
+ "lecture-7-summary-1":"1uYNmjRvcTJfNZ9XhvuGk11hclEaxYbLz",
+ "lecture-7-summary-2":"1TCplu-XT3bgYU1Hv8yEpXR3meJwM2Nx4",
+ "lecture-7-summary-3":"1BIxHvx6RAq8mPHr6zq28CJ8Uw82PZfPM",
+ "lecture-7-summary-4":"1b0KFYamNwAn1-mAXeOLzgG4NiKHbbkrn",
+ "lecture-7-summary-5":"1Ta97Jz1nhDeoPhdko5OCCmicKH6TioAp",
+ "lecture-7-summary-6":"1qxlwBuk3R4aWMbFXYN39cdbhMlwVtNfX",
+ "lecture-7-summary-7":"1f5PuoB4VPEXEiHC2BlvQSGPmsk4yW7Az",
+ "lecture-7-summary-8":"1cb6G1Tk1uNHPv-UBbfu-iBNenipYKgmr",
+ "lecture-7-summary-9":"1ql8OuwnRciGL40uwk-9nI6Hky6GzWpk7",
+ "lecture-7-mindmap-1":"1DKHAbOLNKxU2XcqebsSf8KXA096ltyRC",
+ "lecture-8-summary-1":"1OiS8vCiFLi_VxictNS2BFKrVFF1KZD7p",
+ "lecture-8-summary-2":"1lAB5EnbyMPQ_brBU8J-bhVxqmz0lw5Uo",
+ "lecture-8-summary-3":"1wmL1F6hL2_jKCm1eVXavsv61XK0hh0QR",
+ "lecture-8-summary-4":"1MCkcu_eVUzQPPnkez6A4NtPQhwz-J88n",
+ "lecture-8-summary-5":"1rzbkSgss_mpLMZHou5NJBBgHMoxaLRvd",
+ "lecture-8-mindmap-1":"1Il3KxQ35AxL80PUqFq5FOg4C_i8PApmK"
+};
+function savePageBtn(n, kind, p, label){
+  var id=DRIVE_IDS["lecture-"+n+"-"+kind+"-"+p];
+  return '<a class="page-save" href="https://drive.google.com/uc?export=download&id='+id+'" target="_blank" rel="noopener" aria-label="'+esc(label)+'">'+
+    ICON_DL+'احفظ الصفحة دي كصورة</a>';
+}
+function openReader(n, kind, opts){
+  var l=lecture(n); if(!l) return;
+  current={n:n, kind:kind};
+  var isSummary = kind==="summary";
+  var total = isSummary ? l.pages : l.map;
+  var label = docLabel(l,kind);
+  var pdfId = PDF_DRIVE_IDS[n+":"+kind];
+  if(pdfId){ readerSave.href="https://drive.google.com/uc?export=download&id="+pdfId; readerSave.hidden=false; }
+  else { readerSave.hidden=true; }
+  readerName.textContent=label;
+  readerSub.textContent=(l.part==="strat"?"جزء الطبقات":"جزء الحفريات")+" · "+(total>1?"صفحة 1 من "+total:"صفحة واحدة")+" · قرّص بصوابعك أو دوس + للتكبير";
+
+  var html="";
+  for(var p=1;p<=total;p++){
+    var src=window.PAGE_IMAGES["l"+n+(isSummary?"-":"-map-")+p+".jpg"]||("assets/l"+n+(isSummary?"-":"-map-")+p+".jpg");
+    html+='<figure class="page-fig" data-page="'+p+'">'+
+      '<img src="'+src+'" width="1400" height="1980" alt="'+esc(label)+" — صفحة "+p+'"'+(p>1?' loading="lazy"':' fetchpriority="high"')+' decoding="async">'+
+      '<figcaption>'+(total>1?"<div>صفحة "+p+" من "+total+"</div>":"")+
+      savePageBtn(n, kind, p, label+(total>1?" — صفحة "+p:""))+
+      '</figcaption></figure>';
+  }
+  readerPages.innerHTML=html;
+
+  var other=isSummary?"mindmap":"summary";
+  var end="<p>خلصت "+(isSummary?"الملخص":"الخارطة")+"؟</p>"+
+    '<button type="button" class="end-btn end-main" data-go="'+n+':'+other+'">'+
+    (isSummary?ICON_MAP+"افتح الخارطة الذهنية لنفس المحاضرة":ICON_DOC+"ارجع لملخص نفس المحاضرة")+"</button>"+
+    (pdfId ? '<a class="end-btn end-ghost" href="https://drive.google.com/uc?export=download&id='+pdfId+'" target="_blank" rel="noopener">'+ICON_DL+'تحميل '+(isSummary?'الملخص':'الخارطة')+' PDF</a>' : '')+'<button type="button" class="end-btn end-ghost" data-save-scroll="1">'+ICON_DL+'احفظ الصفحات كصور</button>';
+  if(n<8) end+='<button type="button" class="end-btn end-ghost" data-go="'+(n+1)+':summary">المحاضرة '+(n+1)+": "+lecture(n+1).title+" ←</button>";
+  end+='<button type="button" class="end-btn end-ghost" data-close="1">ارجع لقايمة المحاضرات</button>';
+  readerEnd.innerHTML=end;
+
+  document.getElementById("saveHint").hidden=!(opts && opts.save);
+  scale=1; applyScale();
+  reader.hidden=false;
+  document.body.classList.add("reading");
+  readerScroll.scrollTop=0; readerScroll.scrollLeft=0;
+  document.getElementById("readerClose").focus({preventScroll:true});
+}
+function closeReader(){
+  reader.hidden=true; document.body.classList.remove("reading");
+  readerPages.innerHTML=""; current=null;
+  if(lastFocus) lastFocus.focus({preventScroll:true});
+}
+document.getElementById("readerClose").addEventListener("click", closeReader);
+document.addEventListener("keydown", function(e){
+  if(e.key==="Escape" && !reader.hidden) closeReader();
+});
+function goToSave(){
+  document.getElementById("saveHint").hidden=false;
+  var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  readerScroll.scrollTo({top:0, behavior:reduce?"auto":"smooth"});
+}
+/* readerSave is now a direct PDF download link (target="_blank") */
+document.addEventListener("click", function(e){
+  var sd=e.target.closest("[data-save-doc]");
+  if(sd){ lastFocus=sd; var c=sd.dataset.saveDoc.split(":"); openReader(parseInt(c[0],10), c[1], {save:true}); return; }
+  if(e.target.closest("[data-save-scroll]")){ goToSave(); return; }
+  var open=e.target.closest("[data-open]");
+  if(open){ lastFocus=open; var a=open.dataset.open.split(":"); openReader(parseInt(a[0],10), a[1]); return; }
+  var go=e.target.closest("[data-go]");
+  if(go){ var b=go.dataset.go.split(":"); openReader(parseInt(b[0],10), b[1]); return; }
+  if(e.target.closest("[data-close]")) closeReader();
+});
+readerScroll.addEventListener("scroll", function(){
+  if(!current) return;
+  var figs=readerPages.children; if(figs.length<2) return;
+  var mid=readerScroll.scrollTop+readerScroll.clientHeight/3, page=1;
+  for(var i=0;i<figs.length;i++) if(figs[i].offsetTop<=mid) page=i+1;
+  var l=lecture(current.n);
+  readerSub.textContent=(l.part==="strat"?"جزء الطبقات":"جزء الحفريات")+" · صفحة "+page+" من "+figs.length;
+}, {passive:true});
+
+</script>
 </body>
 </html>
