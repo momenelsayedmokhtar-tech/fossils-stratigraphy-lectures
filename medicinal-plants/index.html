@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محاضرات النباتات الطبية والعطرية</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #EEF4EE;
+    color: #1c2b21;
+    line-height: 1.7;
+    padding: 28px 16px 40px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+
+  .prepared {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #14532D;
+  }
+  .dua-please {
+    text-align: center;
+    font-size: .95rem;
+    color: #5c7263;
+    margin-top: 2px;
+  }
+
+  .dua-panel {
+    position: relative;
+    margin-top: 22px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #0B2417 0%, #123524 100%);
+    padding: 34px 30px 38px;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(11, 36, 23, .25);
+  }
+  .dua-panel::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(212, 175, 55, .65);
+    border-radius: 13px;
+    pointer-events: none;
+  }
+  .bismillah {
+    color: #d4af37;
+    font-size: 1rem;
+    letter-spacing: .5px;
+  }
+  .dua-title {
+    color: #a7e8bd;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-top: 6px;
+  }
+  .dua-sub {
+    color: #cfe6d4;
+    font-size: 1rem;
+    margin-top: 2px;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px auto 16px;
+    color: #d4af37;
+    font-size: .8rem;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    height: 1px;
+    width: 90px;
+    background: linear-gradient(to left, transparent, #d4af37, transparent);
+  }
+  .dua-text {
+    font-family: "Amiri", "Traditional Arabic", Georgia, serif;
+    color: #ffffff;
+    font-size: 1.55rem;
+    line-height: 2.15;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .dua-text .highlight { color: #a7e8bd; }
+
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 34px;
+  }
+  .title-row h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #12291a;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 999px;
+    font-size: .88rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-mint {
+    background: #E3F2E6;
+    border: 1px solid #2e7d4f;
+    color: #14532D;
+  }
+  .badge-cream {
+    background: #FBF3DC;
+    border: 1px solid #d4af37;
+    color: #8a6d1f;
+  }
+  .intro {
+    margin-top: 12px;
+    color: #4d6355;
+    font-size: 1.02rem;
+  }
+
+  .notice { background:#FFF7E0; border:2px solid #D9A441; color:#6B4E00; border-radius:14px; padding:14px 16px; margin:18px 0; font-weight:bold; line-height:1.9; text-align:center; }
+  .section-banner {
+    margin-top: 30px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #14532D 0%, #1B6B45 100%);
+    color: #ffffff;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 16px 18px;
+    box-shadow: 0 6px 18px rgba(20, 83, 45, .22);
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 3px 14px rgba(20, 60, 35, .09);
+    padding: 20px 22px;
+    margin-top: 18px;
+  }
+  .card h2 {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: #12291a;
+    text-align: right;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .btn {
+    display: inline-block;
+    background: #EAF6EF;
+    border: 1px solid #2e7d4f;
+    color: #14532D;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 9px 22px;
+    border-radius: 9px;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .btn:hover, .btn:active { background: #d7efdf; }
+  .btn:active { transform: scale(.98); }
+
+  .dhikr {
+    text-align: center;
+    color: #6b8272;
+    font-size: .95rem;
+    margin-top: 14px;
+  }
+
+  .closing { text-align: center; margin-top: 44px; }
+  .ornament { color: #c9a227; font-size: 1.15rem; letter-spacing: 4px; }
+  .ayah {
+    font-family: "Amiri", "Traditional Arabic", Georgia, serif;
+    color: #14532D;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 10px 0 2px;
+  }
+  .ayah-ref { color: #8aa391; font-size: .9rem; margin-bottom: 10px; }
+
+  @media (max-width: 560px) {
+    body { padding: 20px 12px 32px; }
+    .dua-panel { padding: 28px 20px 32px; }
+    .dua-title { font-size: 1.7rem; }
+    .dua-text { font-size: 1.32rem; line-height: 2.05; }
+    .title-row h1 { font-size: 1.55rem; width: 100%; }
+    .section-banner { font-size: 1.08rem; padding: 14px 12px; }
+    .card { padding: 17px 16px; }
+    .card h2 { font-size: 1.1rem; }
+    .btn { flex: 1 1 auto; text-align: center; padding: 10px 12px; }
+    .ayah { font-size: 1.65rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="prepared">إعداد مؤمن السيد</div>
+  <div class="dua-please">متنسونيش من صالح دعواتكم🤍</div>
+
+  <section class="dua-panel">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div class="dua-title">دعاء المذاكرة</div>
+    <div class="dua-sub">قبل ما تفتح أي محاضرة، قوله وابدأ على بركة الله</div>
+    <div class="divider">◆</div>
+    <p class="dua-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ فَهْمَ النَّبِيِّينَ، وَحِفْظَ الْمُرْسَلِينَ وَالْمَلَائِكَةِ الْمُقَرَّبِينَ، اللَّهُمَّ اجْعَلْ أَلْسِنَتَنَا عَامِرَةً بِذِكْرِكَ، وَقُلُوبَنَا بِخَشْيَتِكَ، وَأَسْرَارَنَا بِطَاعَتِكَ، إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، <span class="highlight">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</span></p>
+  </section>
+
+  <div class="title-row">
+    <h1>محاضرات النباتات الطبية والعطرية</h1>
+    <span class="badge badge-mint">9 محاضرات</span>
+    <span class="badge badge-mint">فتح أو تحميل PDF</span>
+    <span class="badge badge-cream">ملخص + خريطة ذهنية</span>
+  </div>
+  <p class="intro">المراجعة دي على كتاب النباتات الطبية والعطرية كله (ص1–66). الملخصات مختصرة وبلغتنا، وفيها رسومات الكتاب، وكل محاضرة تحتها ملخصها وخريطتها الذهنية PDF، دوس وهيتفتح أو يتنزّل على طول.</p>
+
+    <div class="section-banner">الأساسيات: التصنيف والإعداد والزراعة (المحاضرات 1 – 4)</div>
+
+  <article class="card">
+    <h2>محاضرة 1 — تصنيف النباتات الطبية والعطرية</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1p4YmCOF868lHIAFvKhs781wyfDhYf6yI/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1BqOho6epcBUZ-cPbjmCVj_KC7b55pkWq/view?usp=drivesdk">الخريطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">سبحان الله وبحمده 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 2 — التحولات الغذائية في النبات والقلويدات</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1XWZ5aBJ9GNnuZ14K3q_BAWE7RdPTYubu/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1EIogje5JiFG6nSmz2LqBv8VVsqfKGENe/view?usp=drivesdk">الخريطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">الحمد لله 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 3 — إعداد النباتات الطبية: التجفيف والتعبئة والتخزين</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1J1hsiqTo6iDbOvofSNzA6SUja9KwVk2S/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1NcC5o7xgiTjaEMJUW-pUYWkBZ5tLAK_7/view?usp=drivesdk">الخريطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">الله أكبر 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 4 — زراعة وإنتاج وجمع وحصاد النباتات الطبية والعطرية</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/10Zk-CHRLDiMo3h2OssryK3Js0qNrWxJT/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1rXlqpLIkmJWMSvPqzr1S0sytkevEWmUb/view?usp=drivesdk">الخريطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">أستغفر الله 🤍</div>
+
+  <div class="section-banner">نباتات التوابل والبذور العطرية (المحاضرات 5 – 6)</div>
+
+  <article class="card">
+    <h2>محاضرة 5 — نباتات التوابل: القرنفل والكركم والفانيليا والحبهان</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1g76hmzudnW5T0XpZi_wQ5K5xyKn3rNDd/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1l8Itjlx0uM6uNg-vCW-HPCs8cWaRnD-H/view?usp=drivesdk">الخريطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">لا إله إلا الله 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 6 — نباتات البذور العطرية: الينسون والكراوية والكمون وحبة البركة والكزبرة</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1GBRre1qYVQEOClUOaNkgX7KV2Ks6b9me/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1aEkJT4BIOakpgCyAiVQyY6-o7UlXqzW8/view?usp=drivesdk">الخريطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">سبحان الله العظيم 🤍</div>
+
+  <div class="section-banner">الزيوت الطيارة والنباتات العطرية (المحاضرات 7 – 8)</div>
+
+  <article class="card">
+    <h2>محاضرة 7 — الزيوت الطيارة: كيمياؤها وطرق استخلاصها</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1imEWihtaeH_LthgViM2fZQTeAAFVTNFk/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1A9Pimo2rlpJmG2Q4r6Yol3Am3ZXCtfPI/view?usp=drivesdk">الخريطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">حسبنا الله ونعم الوكيل 🤍</div>
+
+  <article class="card">
+    <h2>محاضرة 8 — نباتات عطرية: الورد والياسمين والريحان والنعناع والبنفسج</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1bDpaVc6ynbQDkgwvVR0dqfqw-2JlCD9y/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1hJQFU9jsrRk86AmbNvCj1PrG3DzOEb68/view?usp=drivesdk">الخريطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">لا حول ولا قوة إلا بالله 🤍</div>
+
+  <div class="section-banner">النباتات المخدرة والسامة (المحاضرة 9)</div>
+
+  <article class="card">
+    <h2>محاضرة 9 — النباتات المخدرة والسامة وقلويداتها: الخشخاش والداتورة والسكران والسولانم والدخان</h2>
+    <div class="btn-row">
+      <a class="btn" href="https://drive.google.com/file/d/1RgKaHem6TsoGPiDBRThGlAG6OKAgK9OX/view?usp=drivesdk">الملخص PDF</a>
+      <a class="btn" href="https://drive.google.com/file/d/1I-55qZ-YHm-XqPA64N_T3VQOWpH85vgi/view?usp=drivesdk">الخريطة الذهنية PDF</a>
+    </div>
+  </article>
+  <div class="dhikr">اللهم صلِّ وسلِّم على نبينا محمد 🤍</div>
+
+
+  <div class="closing">
+    <div class="ornament">۞ ❁ ۞</div>
+    <div class="ayah">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div>
+    <div class="ayah-ref">[طه: ١١٤]</div>
+    <div class="ornament">۞ ❁ ۞</div>
+  </div>
+
+</div>
+</body>
+</html>
